@@ -41,6 +41,12 @@ jobs:
   e2e-smoke:
     name: "E2E Smoke Tests"
     runs-on: ubuntu-latest
+    # Browsers and their system packages come preinstalled in this image, so
+    # nothing is installed at run time. Keep the tag equal to the
+    # @playwright/test version in package-lock.json.
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.1-noble
+    timeout-minutes: 20
 
     steps:
       - name: "Checkout Code"
@@ -55,15 +61,14 @@ jobs:
       - name: "Install Dependencies"
         run: npm ci
 
-      - name: "Install Playwright Browsers"
-        run: npx playwright install chromium --with-deps
-
-      - name: "Start Development Server"
-        run: |
-          npm run serve &
-          npx wait-on http://localhost:3000 --timeout 30000
-
+      # Playwright's webServer (playwright.config.js) starts http-server and
+      # keeps it alive for the whole run. A server backgrounded in an earlier
+      # step dies when that step's shell exits inside a container job.
       - name: "Run Smoke Tests"
+        # Firefox won't start as root unless HOME is root's own folder; the
+        # runner points HOME at /github/home, so set it on this step.
+        env:
+          HOME: /root
         run: npx playwright test navigation.spec.js --project=chromium
 
       - name: "Upload Smoke Test Report"
@@ -77,6 +82,12 @@ jobs:
   e2e-desktop:
     name: "E2E Tests - Desktop Browsers"
     runs-on: ubuntu-latest
+    # Browsers and their system packages come preinstalled in this image, so
+    # nothing is installed at run time. Keep the tag equal to the
+    # @playwright/test version in package-lock.json.
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.1-noble
+    timeout-minutes: 20
 
     steps:
       - name: "Checkout Code"
@@ -91,15 +102,14 @@ jobs:
       - name: "Install Dependencies"
         run: npm ci
 
-      - name: "Install Playwright Browsers"
-        run: npx playwright install chromium firefox webkit --with-deps
-
-      - name: "Start Development Server"
-        run: |
-          npm run serve &
-          npx wait-on http://localhost:3000 --timeout 30000
-
+      # Playwright's webServer (playwright.config.js) starts http-server and
+      # keeps it alive for the whole run. A server backgrounded in an earlier
+      # step dies when that step's shell exits inside a container job.
       - name: "Run Desktop E2E Tests"
+        # Firefox won't start as root unless HOME is root's own folder; the
+        # runner points HOME at /github/home, so set it on this step.
+        env:
+          HOME: /root
         run: npx playwright test --project=chromium --project=firefox --project=webkit
 
       - name: "Upload Desktop E2E Report"
@@ -113,6 +123,12 @@ jobs:
   e2e-mobile:
     name: "E2E Tests - Mobile Browsers"
     runs-on: ubuntu-latest
+    # Browsers and their system packages come preinstalled in this image, so
+    # nothing is installed at run time. Keep the tag equal to the
+    # @playwright/test version in package-lock.json.
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.1-noble
+    timeout-minutes: 20
 
     steps:
       - name: "Checkout Code"
@@ -127,15 +143,14 @@ jobs:
       - name: "Install Dependencies"
         run: npm ci
 
-      - name: "Install Playwright Browsers"
-        run: npx playwright install chromium webkit --with-deps
-
-      - name: "Start Development Server"
-        run: |
-          npm run serve &
-          npx wait-on http://localhost:3000 --timeout 30000
-
+      # Playwright's webServer (playwright.config.js) starts http-server and
+      # keeps it alive for the whole run. A server backgrounded in an earlier
+      # step dies when that step's shell exits inside a container job.
       - name: "Run Mobile E2E Tests"
+        # Firefox won't start as root unless HOME is root's own folder; the
+        # runner points HOME at /github/home, so set it on this step.
+        env:
+          HOME: /root
         run: npx playwright test --project="Mobile Chrome" --project="Mobile Safari"
 
       - name: "Upload Mobile E2E Report"
