@@ -46,9 +46,6 @@ jobs:
     # @playwright/test version in package-lock.json.
     container:
       image: mcr.microsoft.com/playwright:v1.66.1-noble
-      # Firefox refuses to start when HOME isn't owned by the current user.
-      env:
-        HOME: /root
     timeout-minutes: 20
 
     steps:
@@ -68,6 +65,10 @@ jobs:
       # keeps it alive for the whole run. A server backgrounded in an earlier
       # step dies when that step's shell exits inside a container job.
       - name: "Run Smoke Tests"
+        # Firefox won't start as root unless HOME is root's own folder; the
+        # runner points HOME at /github/home, so set it on this step.
+        env:
+          HOME: /root
         run: npx playwright test navigation.spec.js --project=chromium
 
       - name: "Upload Smoke Test Report"
@@ -86,9 +87,6 @@ jobs:
     # @playwright/test version in package-lock.json.
     container:
       image: mcr.microsoft.com/playwright:v1.66.1-noble
-      # Firefox refuses to start when HOME isn't owned by the current user.
-      env:
-        HOME: /root
     timeout-minutes: 20
 
     steps:
@@ -108,6 +106,10 @@ jobs:
       # keeps it alive for the whole run. A server backgrounded in an earlier
       # step dies when that step's shell exits inside a container job.
       - name: "Run Desktop E2E Tests"
+        # Firefox won't start as root unless HOME is root's own folder; the
+        # runner points HOME at /github/home, so set it on this step.
+        env:
+          HOME: /root
         run: npx playwright test --project=chromium --project=firefox --project=webkit
 
       - name: "Upload Desktop E2E Report"
@@ -126,9 +128,6 @@ jobs:
     # @playwright/test version in package-lock.json.
     container:
       image: mcr.microsoft.com/playwright:v1.66.1-noble
-      # Firefox refuses to start when HOME isn't owned by the current user.
-      env:
-        HOME: /root
     timeout-minutes: 20
 
     steps:
@@ -148,6 +147,10 @@ jobs:
       # keeps it alive for the whole run. A server backgrounded in an earlier
       # step dies when that step's shell exits inside a container job.
       - name: "Run Mobile E2E Tests"
+        # Firefox won't start as root unless HOME is root's own folder; the
+        # runner points HOME at /github/home, so set it on this step.
+        env:
+          HOME: /root
         run: npx playwright test --project="Mobile Chrome" --project="Mobile Safari"
 
       - name: "Upload Mobile E2E Report"
