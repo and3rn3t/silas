@@ -2,7 +2,7 @@
 // Service Worker for Silas Anderson's Personal Website
 // Provides offline functionality and caching
 
-const CACHE_NAME = 'silas-anderson-v1.0.0';
+const CACHE_NAME = 'silas-anderson-v2';
 const STATIC_CACHE_URLS = [
     '/',
     '/index.html',
@@ -18,7 +18,8 @@ self.addEventListener('install', event => {
         caches.open(CACHE_NAME)
             .then(cache => {
                 console.log('Service Worker: Caching static files');
-                return cache.addAll(STATIC_CACHE_URLS);
+                // 'reload': not what the browser still has from an earlier visit
+                return cache.addAll(STATIC_CACHE_URLS.map(url => new Request(url, { cache: 'reload' })));
             })
             .then(() => {
                 console.log('Service Worker: Static files cached successfully');
@@ -47,51 +48,32 @@ self.addEventListener('activate', event => {
     );
 });
 
-// Fetch Event - Serve cached content when offline
+// Fetch Event - The network first, so that a new version arrives by itself. The saved copy is
+// for when there is no connection.
 self.addEventListener('fetch', event => {
-    // Only handle same-origin requests
-    if (!event.request.url.startsWith(self.location.origin)) {
+    const { request } = event;
+    if (request.method !== 'GET' || !request.url.startsWith(self.location.origin)) {
         return;
     }
-
-    event.respondWith(
-        caches.match(event.request)
-            .then(response => {
-                // Return cached version or fetch from network
-                if (response) {
-                    console.log('Service Worker: Serving from cache:', event.request.url);
-                    return response;
-                }
-
-                console.log('Service Worker: Fetching from network:', event.request.url);
-                return fetch(event.request).then(fetchResponse => {
-                    // Check if we received a valid response
-                    if (!fetchResponse || fetchResponse.status !== 200 || fetchResponse.type !== 'basic') {
-                        return fetchResponse;
-                    }
-
-                    // Clone the response as it can only be used once
-                    const responseToCache = fetchResponse.clone();
-
-                    caches.open(CACHE_NAME)
-                        .then(cache => {
-                            cache.put(event.request, responseToCache);
-                        });
-
-                    return fetchResponse;
-                }).catch(error => {
-                    console.log('Service Worker: Network request failed, serving offline page');
-
-                    // Return offline fallback for navigation requests
-                    if (event.request.destination === 'document') {
-                        return caches.match('/index.html');
-                    }
-
-                    throw error;
-                });
-            })
-    );
+    event.respondWith(fromNetwork(event).catch(error => fromCache(request, error)));
 });
+
+async function fromNetwork(event) {
+    // 'no-cache' asks the server whether the file has changed, and only then loads it again
+    const response = await fetch(event.request, { cache: 'no-cache' });
+    if (response.status === 200 && response.type === 'basic') {
+        const copy = response.clone();
+        event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy)));
+    }
+    return response;
+}
+
+async function fromCache(request, error) {
+    const saved = await caches.match(request);
+    if (saved) return saved;
+    if (request.mode === 'navigate') return caches.match('/index.html');
+    throw error;
+}
 
 // Background Sync for saving game progress
 self.addEventListener('sync', event => {
