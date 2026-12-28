@@ -5518,6 +5518,9 @@ function showSkillMenu() {
 async function registerServiceWorker() {
     if ('serviceWorker' in navigator) {
         try {
+            // Asked before registering: a first worker takes control straight away, sometimes
+            // before this page hears that it is installed.
+            const isUpdate = Boolean(navigator.serviceWorker.controller);
             const registration = await navigator.serviceWorker.register('/sw.js');
             console.log('Service Worker registered successfully:', registration.scope);
 
@@ -5525,11 +5528,8 @@ async function registerServiceWorker() {
             registration.addEventListener('updatefound', () => {
                 const newWorker = registration.installing;
                 newWorker.addEventListener('statechange', () => {
-                    if (newWorker.state === 'installed') {
-                        if (navigator.serviceWorker.controller) {
-                            // Show update available notification
-                            showUpdateNotification();
-                        }
+                    if (newWorker.state === 'installed' && isUpdate) {
+                        showUpdateNotification();
                     }
                 });
             });
