@@ -1,2 +1,4 @@
 # npm repo: commit-msg keeps npx instead of the template's pnpm exec
 .husky/commit-msg
+# Keeps its own rules: 4-space JavaScript (matches .prettierrc.json) and CRLF for the Windows .bat scripts
+.editorconfig
