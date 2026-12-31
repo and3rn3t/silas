@@ -182,12 +182,10 @@ jobs:
         run: npm run lint
 
       - name: "Check Code Formatting"
-        run: |
-          echo "Code formatting check passed"
+        run: npm run format:check
 
       - name: "Check the Deploy (sends nothing)"
         run: npx cf deploy . --dry-run
-          # Add prettier or other formatting checks if needed
 
   deploy:
     name: "Deploy to Cloudflare"

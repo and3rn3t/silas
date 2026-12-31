@@ -6,8 +6,9 @@
 
 ## 🚀 Quick Deployment
 
-A merge to `main` deploys by itself once its checks pass. To deploy from your own computer, run `npm install`, sign in
-once with `npx cf auth login`, and use one of these.
+A merge to `main` deploys by itself once its checks pass. To deploy from your
+own computer, run `npm install`, sign in once with `npx cf auth login`, and use
+one of these.
 
 ### Option 1: Using Deploy Scripts
 
@@ -32,19 +33,22 @@ npm run deploy
 
 ## 🔧 How It Is Hosted
 
-A Cloudflare Worker (a small program on Cloudflare) named `silas-site` serves the files. No server code runs, so
-there is nothing to bill: Cloudflare serves files like these for free.
+A Cloudflare Worker (a small program on Cloudflare) named `silas-site` serves
+the files. No server code runs, so there is nothing to bill: Cloudflare serves
+files like these for free.
 
-- `cloudflare.config.ts` has the Worker's name and the address. A deploy points `silasanderson.us` at the Worker and
-  sets up HTTPS by itself.
-- `.assetsignore` lists the files that go live. **Add a new page, script or picture there**, or it won't be on the site.
+- `cloudflare.config.ts` has the Worker's name and the address. A deploy points
+  `silasanderson.us` at the Worker and sets up HTTPS by itself.
+- `.assetsignore` lists the files that go live. **Add a new page, script or
+  picture there**, or it won't be on the site.
 - `_headers` sets the response headers.
 
 ### Going back to Cloudflare Pages
 
-The site was on Cloudflare Pages, as `silas-anderson`, which `cf` can't deploy. That project still has the last
-version from before the move. To use it again, remove `silasanderson.us` under the Worker's **Domains** in the
-Cloudflare dashboard, then set it up under the Pages project's **Custom domains**.
+The site was on Cloudflare Pages, as `silas-anderson`, which `cf` can't deploy.
+That project still has the last version from before the move. To use it again,
+remove `silasanderson.us` under the Worker's **Domains** in the Cloudflare
+dashboard, then set it up under the Pages project's **Custom domains**.
 
 ## 📁 Project Structure
 
@@ -110,4 +114,5 @@ Cloudflare automatically provides:
 
 ---
 
-💡 **Need help?** Check the [cf documentation](https://developers.cloudflare.com/cf/)
+💡 **Need help?** Check the
+[cf documentation](https://developers.cloudflare.com/cf/)

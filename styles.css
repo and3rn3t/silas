@@ -439,7 +439,7 @@ body {
 .stat-label {
   font-weight: bold;
   font-size: 0.9em;
-  opacity: 1.0; /* Changed from 0.9 for better contrast on colored backgrounds */
+  opacity: 1; /* Changed from 0.9 for better contrast on colored backgrounds */
   margin-bottom: 4px;
 }
 
@@ -1957,7 +1957,7 @@ body.offline .container {
 
 .location-card .location-level {
   font-size: 0.9em;
-  opacity: 1.0; /* Changed from 0.8 for better contrast on colored backgrounds */
+  opacity: 1; /* Changed from 0.8 for better contrast on colored backgrounds */
 }
 
 /* Quest Panels */

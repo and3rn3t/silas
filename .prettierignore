@@ -5,3 +5,18 @@ test-results
 .cloudflare
 .wrangler
 *.log
+
+# Managed by ai-template-repo: formatting them here would make them drift from it
+.github/ISSUE_TEMPLATE/
+.github/workflows/*
+!.github/workflows/ci-cd.yml
+.github/labeler.yml
+.github/labels.yml
+.github/pull_request_template.md
+.github/release-drafter.yml
+.lintstagedrc.json
+CODE_OF_CONDUCT.md
+CONTRIBUTING.md
+SECURITY.md
+commitlint.config.mjs
+renovate.json

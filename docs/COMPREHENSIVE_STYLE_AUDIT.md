@@ -8,17 +8,22 @@
 
 ## Executive Summary
 
-This comprehensive audit evaluates the style system of the Silas Anderson personal website across five critical areas: **Typography**, **Spacing**, **Colors**, **Contrast & Accessibility**, and **Overall Design Quality**. The site demonstrates strong foundational design system implementation with custom properties but has significant opportunities for improvement in accessibility and consistency.
+This comprehensive audit evaluates the style system of the Silas Anderson
+personal website across five critical areas: **Typography**, **Spacing**,
+**Colors**, **Contrast & Accessibility**, and **Overall Design Quality**. The
+site demonstrates strong foundational design system implementation with custom
+properties but has significant opportunities for improvement in accessibility
+and consistency.
 
 ### Overall Score: 7.2/10
 
-| Category | Score | Status |
-|----------|-------|--------|
-| Typography | 7.5/10 | ⚠️ Good |
-| Spacing | 8.5/10 | ✅ Excellent |
-| Colors | 7.0/10 | ⚠️ Good |
+| Category                 | Score  | Status        |
+| ------------------------ | ------ | ------------- |
+| Typography               | 7.5/10 | ⚠️ Good       |
+| Spacing                  | 8.5/10 | ✅ Excellent  |
+| Colors                   | 7.0/10 | ⚠️ Good       |
 | Contrast & Accessibility | 5.5/10 | ❌ Needs Work |
-| Design Consistency | 8.0/10 | ✅ Very Good |
+| Design Consistency       | 8.0/10 | ✅ Very Good  |
 
 ---
 
@@ -38,14 +43,23 @@ font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 
 **Recommendations:**
 
-- Consider adding `-apple-system, BlinkMacSystemFont` at the start for native system fonts
+- Consider adding `-apple-system, BlinkMacSystemFont` at the start for native
+  system fonts
 - Add `system-ui` as first option for modern OS integration
 
 **Proposed Improvement:**
 
 ```css
-font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 
-             Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+font-family:
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    Roboto,
+    Oxygen,
+    Ubuntu,
+    Cantarell,
+    sans-serif;
 ```
 
 ---
@@ -54,22 +68,24 @@ font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
 
 **Current Scale:** Major Third (1.25 ratio)
 
-| Token | Size | Pixels | Usage |
-|-------|------|--------|-------|
-| `--font-size-xs` | 0.64rem | 10.24px | **❌ TOO SMALL** |
-| `--font-size-sm` | 0.8rem | 12.8px | Small labels |
-| `--font-size-base` | 1rem | 16px | Body text |
-| `--font-size-md` | 1.25rem | 20px | Subheadings |
-| `--font-size-lg` | 1.563rem | 25px | Section titles |
-| `--font-size-xl` | 1.953rem | 31.25px | Page headers |
-| `--font-size-2xl` | 2.441rem | 39.06px | Hero titles |
-| `--font-size-3xl` | 3.052rem | 48.83px | **⚠️ UNUSED** |
+| Token              | Size     | Pixels  | Usage            |
+| ------------------ | -------- | ------- | ---------------- |
+| `--font-size-xs`   | 0.64rem  | 10.24px | **❌ TOO SMALL** |
+| `--font-size-sm`   | 0.8rem   | 12.8px  | Small labels     |
+| `--font-size-base` | 1rem     | 16px    | Body text        |
+| `--font-size-md`   | 1.25rem  | 20px    | Subheadings      |
+| `--font-size-lg`   | 1.563rem | 25px    | Section titles   |
+| `--font-size-xl`   | 1.953rem | 31.25px | Page headers     |
+| `--font-size-2xl`  | 2.441rem | 39.06px | Hero titles      |
+| `--font-size-3xl`  | 3.052rem | 48.83px | **⚠️ UNUSED**    |
 
 **Issues Identified:**
 
-1. ❌ **Critical:** `--font-size-xs` (10.24px) violates WCAG minimum readable text size (11px for small text)
+1. ❌ **Critical:** `--font-size-xs` (10.24px) violates WCAG minimum readable
+   text size (11px for small text)
 2. ⚠️ `--font-size-3xl` is defined but never used in the codebase
-3. ⚠️ Some hardcoded font sizes bypass the design system (e.g., `font-size: 1.1em`, `font-size: 5em`)
+3. ⚠️ Some hardcoded font sizes bypass the design system (e.g.,
+   `font-size: 1.1em`, `font-size: 5em`)
 
 **Hardcoded Font Sizes Found:**
 
@@ -85,9 +101,9 @@ font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
 ### 1.3 Line Heights
 
 ```css
---line-height-tight: 1.25;   /* 125% */
---line-height-base: 1.5;     /* 150% - WCAG recommended */
---line-height-loose: 1.75;   /* 175% */
+--line-height-tight: 1.25; /* 125% */
+--line-height-base: 1.5; /* 150% - WCAG recommended */
+--line-height-loose: 1.75; /* 175% */
 ```
 
 **Assessment:** ✅ **Excellent**
@@ -110,8 +126,8 @@ font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
 
 ```css
 --font-weight-normal: 400;
---font-weight-medium: 500;    /* ⚠️ Rarely used */
---font-weight-semibold: 600;  /* ⚠️ Rarely used */
+--font-weight-medium: 500; /* ⚠️ Rarely used */
+--font-weight-semibold: 600; /* ⚠️ Rarely used */
 --font-weight-bold: 700;
 ```
 
@@ -119,7 +135,8 @@ font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
 
 - Complete weight scale defined
 - Only `normal` (400) and `bold` (700) heavily used
-- `medium` and `semibold` provide good intermediate options but are rarely leveraged
+- `medium` and `semibold` provide good intermediate options but are rarely
+  leveraged
 
 **Current Usage:**
 
@@ -128,7 +145,8 @@ font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
 - `--font-weight-semibold`: ❌ Defined but almost unused
 - `--font-weight-bold`: ✅ Used extensively
 
-**Recommendation:** Use medium (500) for secondary headings, semibold (600) for primary CTAs
+**Recommendation:** Use medium (500) for secondary headings, semibold (600) for
+primary CTAs
 
 **Score:** 7.0/10
 
@@ -136,12 +154,12 @@ font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
 
 ### 1.5 Typography Accessibility Issues
 
-| Issue | Severity | Location | WCAG Criterion |
-|-------|----------|----------|----------------|
-| Font size below 11px | ❌ **Critical** | `--font-size-xs` | 1.4.4 Resize Text |
-| Hardcoded `1.1em` | ⚠️ Medium | `.bio-display` | Consistency |
+| Issue                                   | Severity        | Location            | WCAG Criterion      |
+| --------------------------------------- | --------------- | ------------------- | ------------------- |
+| Font size below 11px                    | ❌ **Critical** | `--font-size-xs`    | 1.4.4 Resize Text   |
+| Hardcoded `1.1em`                       | ⚠️ Medium       | `.bio-display`      | Consistency         |
 | Missing focus indicators on text inputs | ❌ **Critical** | `.input`, `.editor` | 2.4.7 Focus Visible |
-| Text contrast in overlays | ⚠️ Medium | `.gallery-caption` | 1.4.3 Contrast |
+| Text contrast in overlays               | ⚠️ Medium       | `.gallery-caption`  | 1.4.3 Contrast      |
 
 ---
 
@@ -151,17 +169,17 @@ font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
 
 ```css
 --space-0: 0;
---space-1: 0.25rem;  /* 4px */
---space-2: 0.5rem;   /* 8px */
---space-3: 0.75rem;  /* 12px */
---space-4: 1rem;     /* 16px */
---space-5: 1.25rem;  /* 20px */
---space-6: 1.5rem;   /* 24px */
---space-8: 2rem;     /* 32px */
---space-10: 2.5rem;  /* 40px */
---space-12: 3rem;    /* 48px */
---space-16: 4rem;    /* 64px */
---space-20: 5rem;    /* 80px */
+--space-1: 0.25rem; /* 4px */
+--space-2: 0.5rem; /* 8px */
+--space-3: 0.75rem; /* 12px */
+--space-4: 1rem; /* 16px */
+--space-5: 1.25rem; /* 20px */
+--space-6: 1.5rem; /* 24px */
+--space-8: 2rem; /* 32px */
+--space-10: 2.5rem; /* 40px */
+--space-12: 3rem; /* 48px */
+--space-16: 4rem; /* 64px */
+--space-20: 5rem; /* 80px */
 ```
 
 **Assessment:** ✅ **Excellent**
@@ -185,13 +203,13 @@ font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
 
 **Inconsistencies Found:**
 
-| Element | Current | Should Be | Token |
-|---------|---------|-----------|-------|
-| `.navbar` padding | `20px` | `1.25rem` | `--space-5` |
-| `.game-container` padding | `30px` | `2rem` | `--space-8` |
-| `.story-item` padding | `20px` | `1.25rem` | `--space-5` |
-| `.modal-body` padding | `25px` | `1.5rem` | `--space-6` |
-| `.location-selector` padding | `20px` | `1.25rem` | `--space-5` |
+| Element                      | Current | Should Be | Token       |
+| ---------------------------- | ------- | --------- | ----------- |
+| `.navbar` padding            | `20px`  | `1.25rem` | `--space-5` |
+| `.game-container` padding    | `30px`  | `2rem`    | `--space-8` |
+| `.story-item` padding        | `20px`  | `1.25rem` | `--space-5` |
+| `.modal-body` padding        | `25px`  | `1.5rem`  | `--space-6` |
+| `.location-selector` padding | `20px`  | `1.25rem` | `--space-5` |
 
 **Hardcoded Values:** 47 instances of hardcoded spacing found
 
@@ -205,18 +223,19 @@ font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
 
 **Audit Results:**
 
-| Element | Size | Status | Notes |
-|---------|------|--------|-------|
-| `.nav-link` | 44px+ height | ✅ Pass | With responsive padding |
-| `.game-btn` | 44px+ height | ✅ Pass | Good touch area |
-| `.location-card` | 80px+ height | ✅ Pass | Excellent |
-| `.delete-btn` (gallery) | ~32px | ❌ **Fail** | Too small on mobile |
-| `.interest-tag-editable button` | ~24px | ❌ **Fail** | Delete buttons too small |
-| `.modal-close` | 40px | ⚠️ Close | Just under 44px |
+| Element                         | Size         | Status      | Notes                    |
+| ------------------------------- | ------------ | ----------- | ------------------------ |
+| `.nav-link`                     | 44px+ height | ✅ Pass     | With responsive padding  |
+| `.game-btn`                     | 44px+ height | ✅ Pass     | Good touch area          |
+| `.location-card`                | 80px+ height | ✅ Pass     | Excellent                |
+| `.delete-btn` (gallery)         | ~32px        | ❌ **Fail** | Too small on mobile      |
+| `.interest-tag-editable button` | ~24px        | ❌ **Fail** | Delete buttons too small |
+| `.modal-close`                  | 40px         | ⚠️ Close    | Just under 44px          |
 
 **Critical Issues:**
 
-- Delete buttons in gallery items and interest tags fail touch target requirements
+- Delete buttons in gallery items and interest tags fail touch target
+  requirements
 - Modal close button is 40px (should be 44px)
 
 **Score:** 7.0/10
@@ -230,9 +249,9 @@ font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
 **Primary Colors:**
 
 ```css
---color-primary-50: #fef7f0;   /* Lightest tint */
---color-primary-500: #f3762f;  /* Main brand color */
---color-primary-900: #7a3118;  /* Darkest shade */
+--color-primary-50: #fef7f0; /* Lightest tint */
+--color-primary-500: #f3762f; /* Main brand color */
+--color-primary-900: #7a3118; /* Darkest shade */
 ```
 
 **Assessment:** ✅ **Well-structured**
@@ -273,14 +292,14 @@ font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
 
 **Direct Hex/RGB Values Found (bypassing design system):**
 
-| Location | Value | Should Use |
-|----------|-------|------------|
-| `.bio-container` | `#ecf0f1` | `--color-neutral-100` |
-| `.bio-display` | `color: #555` | `--color-text-secondary` |
-| `.interest-tag` | `border: 2px solid #34495e` | Semantic token |
+| Location           | Value                               | Should Use                      |
+| ------------------ | ----------------------------------- | ------------------------------- |
+| `.bio-container`   | `#ecf0f1`                           | `--color-neutral-100`           |
+| `.bio-display`     | `color: #555`                       | `--color-text-secondary`        |
+| `.interest-tag`    | `border: 2px solid #34495e`         | Semantic token                  |
 | `.gallery-caption` | `background: rgba(52, 73, 94, 0.9)` | `--color-neutral-700` + opacity |
-| `.login-error` | `color: #ff4444` | `--color-danger-500` |
-| `.password-hint` | `background: #fff3cd` | `--color-warning-100` (missing) |
+| `.login-error`     | `color: #ff4444`                    | `--color-danger-500`            |
+| `.password-hint`   | `background: #fff3cd`               | `--color-warning-100` (missing) |
 
 **Total Direct Colors:** 89+ instances
 
@@ -299,7 +318,11 @@ font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
 **Examples:**
 
 ```css
-background: linear-gradient(135deg, var(--color-primary-600) 0%, var(--color-primary-700) 100%);
+background: linear-gradient(
+    135deg,
+    var(--color-primary-600) 0%,
+    var(--color-primary-700) 100%
+);
 ```
 
 **Recommendation:** Reserve gradients for hero sections and primary CTAs only
@@ -329,29 +352,29 @@ background: linear-gradient(135deg, var(--color-primary-600) 0%, var(--color-pri
 
 #### Critical Failures (❌ <3:1 - Fails WCAG AA)
 
-| Element | Foreground | Background | Ratio | Status |
-|---------|------------|------------|-------|--------|
-| `.stat-label` on primary-stats | White + 90% opacity | Orange gradient | ~2.8:1 | ❌ Fail |
-| `.location-level` | White + 80% opacity | Orange | ~2.5:1 | ❌ Fail |
-| `.quest-giver` | White + 80% opacity | Dark blue | ~3.2:1 | ⚠️ Barely passes |
+| Element                        | Foreground          | Background      | Ratio  | Status           |
+| ------------------------------ | ------------------- | --------------- | ------ | ---------------- |
+| `.stat-label` on primary-stats | White + 90% opacity | Orange gradient | ~2.8:1 | ❌ Fail          |
+| `.location-level`              | White + 80% opacity | Orange          | ~2.5:1 | ❌ Fail          |
+| `.quest-giver`                 | White + 80% opacity | Dark blue       | ~3.2:1 | ⚠️ Barely passes |
 
 #### Warnings (⚠️ 3:1-4.5:1 - Passes large text only)
 
-| Element | Foreground | Background | Ratio | Status |
-|---------|------------|------------|-------|--------|
-| `.bio-display` | `#555` | `#ecf0f1` | ~3.8:1 | ⚠️ Fails normal text AA |
-| `.story-item p` | `#555` | `#ecf0f1` | ~3.8:1 | ⚠️ Fails normal text AA |
-| `.game-message` | `#2c3e50` | `#ecf0f1` | ~4.2:1 | ⚠️ Just under 4.5:1 |
-| `.password-hint small` | `#856404` | `#fff3cd` | ~4.1:1 | ⚠️ Close but fails |
+| Element                | Foreground | Background | Ratio  | Status                  |
+| ---------------------- | ---------- | ---------- | ------ | ----------------------- |
+| `.bio-display`         | `#555`     | `#ecf0f1`  | ~3.8:1 | ⚠️ Fails normal text AA |
+| `.story-item p`        | `#555`     | `#ecf0f1`  | ~3.8:1 | ⚠️ Fails normal text AA |
+| `.game-message`        | `#2c3e50`  | `#ecf0f1`  | ~4.2:1 | ⚠️ Just under 4.5:1     |
+| `.password-hint small` | `#856404`  | `#fff3cd`  | ~4.1:1 | ⚠️ Close but fails      |
 
 #### Passes (✅ 4.5:1+ for normal text)
 
-| Element | Foreground | Background | Ratio | Status |
-|---------|------------|------------|-------|--------|
-| Body text | `--color-neutral-900` | `--color-neutral-50` | ~15:1 | ✅ AAA |
-| `.section h2` | `--color-primary-600` | White | ~5.2:1 | ✅ AA+ |
-| `.nav-link` | White | `--color-primary-600` | ~6.8:1 | ✅ AA+ |
-| Footer text | White | Dark gradient | ~12:1 | ✅ AAA |
+| Element       | Foreground            | Background            | Ratio  | Status |
+| ------------- | --------------------- | --------------------- | ------ | ------ |
+| Body text     | `--color-neutral-900` | `--color-neutral-50`  | ~15:1  | ✅ AAA |
+| `.section h2` | `--color-primary-600` | White                 | ~5.2:1 | ✅ AA+ |
+| `.nav-link`   | White                 | `--color-primary-600` | ~6.8:1 | ✅ AA+ |
+| Footer text   | White                 | Dark gradient         | ~12:1  | ✅ AAA |
 
 **Score:** 5.0/10
 
@@ -364,9 +387,10 @@ background: linear-gradient(135deg, var(--color-primary-600) 0%, var(--color-pri
 **Current State:**
 
 ```css
-.editor:focus, .input:focus {
-  outline: none;  /* ❌ CRITICAL ACCESSIBILITY VIOLATION */
-  border-color: #667eea;
+.editor:focus,
+.input:focus {
+    outline: none; /* ❌ CRITICAL ACCESSIBILITY VIOLATION */
+    border-color: #667eea;
 }
 ```
 
@@ -379,10 +403,11 @@ background: linear-gradient(135deg, var(--color-primary-600) 0%, var(--color-pri
 **Required Fix:**
 
 ```css
-.input:focus, .editor:focus {
-  outline: 3px solid var(--color-primary-600);
-  outline-offset: 2px;
-  border-color: var(--color-primary-600);
+.input:focus,
+.editor:focus {
+    outline: 3px solid var(--color-primary-600);
+    outline-offset: 2px;
+    border-color: var(--color-primary-600);
 }
 ```
 
@@ -390,13 +415,13 @@ background: linear-gradient(135deg, var(--color-primary-600) 0%, var(--color-pri
 
 **Tested Elements:**
 
-| Element | Tab-able | Focus Visible | Enter/Space | Arrow Keys |
-|---------|----------|---------------|-------------|------------|
-| `.nav-link` | ✅ Yes | ❌ No | ✅ Works | N/A |
-| `.game-btn` | ✅ Yes | ❌ No | ✅ Works | N/A |
-| `.location-card` | ❌ No | N/A | ❌ No | N/A |
-| `.shop-item` | ❌ No | N/A | ❌ No | N/A |
-| `.quest-item` | ❌ No | N/A | ❌ No | N/A |
+| Element          | Tab-able | Focus Visible | Enter/Space | Arrow Keys |
+| ---------------- | -------- | ------------- | ----------- | ---------- |
+| `.nav-link`      | ✅ Yes   | ❌ No         | ✅ Works    | N/A        |
+| `.game-btn`      | ✅ Yes   | ❌ No         | ✅ Works    | N/A        |
+| `.location-card` | ❌ No    | N/A           | ❌ No       | N/A        |
+| `.shop-item`     | ❌ No    | N/A           | ❌ No       | N/A        |
+| `.quest-item`    | ❌ No    | N/A           | ❌ No       | N/A        |
 
 **Issues:**
 
@@ -408,13 +433,13 @@ background: linear-gradient(135deg, var(--color-primary-600) 0%, var(--color-pri
 
 **Missing ARIA Attributes:**
 
-| Element | Missing Attributes | Impact |
-|---------|-------------------|--------|
+| Element                     | Missing Attributes                                                      | Impact                                          |
+| --------------------------- | ----------------------------------------------------------------------- | ----------------------------------------------- |
 | `.game-stats` progress bars | `role="progressbar"`, `aria-valuenow`, `aria-valuemin`, `aria-valuemax` | Screen readers can't announce HP/XP/Mana values |
-| `.location-card` | `role="button"`, `aria-pressed` | Not announced as interactive |
-| `.battle-ui` | `role="region"`, `aria-label` | Context not clear |
-| `.game-modal` | `role="dialog"`, `aria-labelledby`, `aria-modal="true"` | Not properly announced |
-| `.stat-bar-fill` | `aria-hidden="true"` | Decorative, should be hidden |
+| `.location-card`            | `role="button"`, `aria-pressed`                                         | Not announced as interactive                    |
+| `.battle-ui`                | `role="region"`, `aria-label`                                           | Context not clear                               |
+| `.game-modal`               | `role="dialog"`, `aria-labelledby`, `aria-modal="true"`                 | Not properly announced                          |
+| `.stat-bar-fill`            | `aria-hidden="true"`                                                    | Decorative, should be hidden                    |
 
 **Score:** 4.0/10
 
@@ -426,11 +451,11 @@ background: linear-gradient(135deg, var(--color-primary-600) 0%, var(--color-pri
 
 ```css
 @media (prefers-reduced-motion: reduce) {
-  * {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
 }
 ```
 
@@ -450,14 +475,15 @@ background: linear-gradient(135deg, var(--color-primary-600) 0%, var(--color-pri
 
 ```css
 @media (prefers-contrast: high) {
-  .nav-link, .game-btn {
-    border: 3px solid #000;
-    color: #000;
-    background: #fff;
-  }
-  .section {
-    border: 2px solid #000;
-  }
+    .nav-link,
+    .game-btn {
+        border: 3px solid #000;
+        color: #000;
+        background: #fff;
+    }
+    .section {
+        border: 2px solid #000;
+    }
 }
 ```
 
@@ -478,23 +504,23 @@ background: linear-gradient(135deg, var(--color-primary-600) 0%, var(--color-pri
 **Defined Tokens:**
 
 ```css
---radius-sm: 0.25rem;   /* 4px */
---radius-base: 0.5rem;  /* 8px */
---radius-md: 0.75rem;   /* 12px */
---radius-lg: 1rem;      /* 16px */
---radius-xl: 1.5rem;    /* 24px */
---radius-full: 9999px;  /* Pills */
+--radius-sm: 0.25rem; /* 4px */
+--radius-base: 0.5rem; /* 8px */
+--radius-md: 0.75rem; /* 12px */
+--radius-lg: 1rem; /* 16px */
+--radius-xl: 1.5rem; /* 24px */
+--radius-full: 9999px; /* Pills */
 ```
 
 **Inconsistencies Found:**
 
-| Element | Current | Should Use |
-|---------|---------|------------|
-| `.navbar` | `border-radius: 15px` | `--radius-xl` (24px) or `--radius-lg` (16px) |
-| `.game-container` | `border-radius: 15px` | `--radius-xl` or `--radius-lg` |
-| `.bio-container` | `border-radius: 15px` | `--radius-xl` or `--radius-lg` |
-| `.story-item` | `border-radius: 10px` | `--radius-lg` (16px) |
-| `.gallery-item` | `border-radius: 10px` | `--radius-lg` (16px) |
+| Element           | Current               | Should Use                                   |
+| ----------------- | --------------------- | -------------------------------------------- |
+| `.navbar`         | `border-radius: 15px` | `--radius-xl` (24px) or `--radius-lg` (16px) |
+| `.game-container` | `border-radius: 15px` | `--radius-xl` or `--radius-lg`               |
+| `.bio-container`  | `border-radius: 15px` | `--radius-xl` or `--radius-lg`               |
+| `.story-item`     | `border-radius: 10px` | `--radius-lg` (16px)                         |
+| `.gallery-item`   | `border-radius: 10px` | `--radius-lg` (16px)                         |
 
 **Total Hardcoded Border Radius Values:** 38 instances
 
@@ -509,23 +535,25 @@ background: linear-gradient(135deg, var(--color-primary-600) 0%, var(--color-pri
 ```css
 --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
 --shadow-base: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
---shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), ...
---shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), ...
---shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), ...
+--shadow-md:
+    0 4px 6px -1px rgba(0, 0, 0, 0.1),
+    ... --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1),
+    ... --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), ...;
 ```
 
 **Custom Shadows Found:**
 
-| Element | Custom Shadow | Should Use |
-|---------|--------------|------------|
-| `.navbar` | `0 10px 30px rgba(0, 0, 0, 0.3)` | `--shadow-xl` |
-| `.nav-link:hover` | `0 5px 15px rgba(0, 0, 0, 0.3)` | `--shadow-lg` |
-| `.game-container` | `0 5px 20px rgba(0, 0, 0, 0.3)` | `--shadow-lg` |
-| `.gallery-item` | `0 5px 15px rgba(0, 0, 0, 0.2)` | `--shadow-lg` |
+| Element           | Custom Shadow                    | Should Use    |
+| ----------------- | -------------------------------- | ------------- |
+| `.navbar`         | `0 10px 30px rgba(0, 0, 0, 0.3)` | `--shadow-xl` |
+| `.nav-link:hover` | `0 5px 15px rgba(0, 0, 0, 0.3)`  | `--shadow-lg` |
+| `.game-container` | `0 5px 20px rgba(0, 0, 0, 0.3)`  | `--shadow-lg` |
+| `.gallery-item`   | `0 5px 15px rgba(0, 0, 0, 0.2)`  | `--shadow-lg` |
 
 **Total Custom Shadows:** 31 instances
 
-**Recommendation:** Most shadows are close to token values but use custom opacity. Consider updating tokens or using existing ones consistently.
+**Recommendation:** Most shadows are close to token values but use custom
+opacity. Consider updating tokens or using existing ones consistently.
 
 **Score:** 7.0/10
 
@@ -543,12 +571,12 @@ background: linear-gradient(135deg, var(--color-primary-600) 0%, var(--color-pri
 
 **Custom Transitions Found:**
 
-| Element | Custom Transition | Should Use |
-|---------|------------------|------------|
-| `.nav-link` | `transition: var(--transition-base)` | ✅ Correct |
-| `.game-btn` | `transition: all 0.3s ease` | `--transition-base` (250ms) |
-| `.interest-tag-editable button` | No transition duration | Should add |
-| `.modal-close` | `transition: all 0.3s ease` | `--transition-base` |
+| Element                         | Custom Transition                    | Should Use                  |
+| ------------------------------- | ------------------------------------ | --------------------------- |
+| `.nav-link`                     | `transition: var(--transition-base)` | ✅ Correct                  |
+| `.game-btn`                     | `transition: all 0.3s ease`          | `--transition-base` (250ms) |
+| `.interest-tag-editable button` | No transition duration               | Should add                  |
+| `.modal-close`                  | `transition: all 0.3s ease`          | `--transition-base`         |
 
 **Usage:** ~70% of transitions use tokens, 30% use custom values
 
@@ -560,17 +588,17 @@ background: linear-gradient(135deg, var(--color-primary-600) 0%, var(--color-pri
 
 **Button Variants Identified:**
 
-| Variant | Classes | Colors | Border | Size |
-|---------|---------|--------|--------|------|
-| Primary Nav | `.nav-link` | Orange bg, white text | 2px transparent | Medium |
-| Primary Action | `.btn` | Orange gradient | 2px dark | Medium |
-| Game Primary | `.game-btn.primary` | Orange gradient | 2px orange | Large |
-| Game Secondary | `.game-btn.secondary` | Blue gradient | 2px blue | Large |
-| Game Tertiary | `.game-btn.tertiary` | Purple gradient | 2px purple | Large |
-| Game Danger | `.game-btn.danger` | Red gradient | 2px red | Large |
-| Battle Action | `.battle-btn` | Red gradient | 3px orange | Medium |
-| Modal Primary | `.btn-primary` | Orange gradient | None | Medium |
-| Modal Secondary | `.btn-secondary` | Gray | 1px gray | Medium |
+| Variant         | Classes               | Colors                | Border          | Size   |
+| --------------- | --------------------- | --------------------- | --------------- | ------ |
+| Primary Nav     | `.nav-link`           | Orange bg, white text | 2px transparent | Medium |
+| Primary Action  | `.btn`                | Orange gradient       | 2px dark        | Medium |
+| Game Primary    | `.game-btn.primary`   | Orange gradient       | 2px orange      | Large  |
+| Game Secondary  | `.game-btn.secondary` | Blue gradient         | 2px blue        | Large  |
+| Game Tertiary   | `.game-btn.tertiary`  | Purple gradient       | 2px purple      | Large  |
+| Game Danger     | `.game-btn.danger`    | Red gradient          | 2px red         | Large  |
+| Battle Action   | `.battle-btn`         | Red gradient          | 3px orange      | Medium |
+| Modal Primary   | `.btn-primary`        | Orange gradient       | None            | Medium |
+| Modal Secondary | `.btn-secondary`      | Gray                  | 1px gray        | Medium |
 
 **Issues:**
 
@@ -580,7 +608,8 @@ background: linear-gradient(135deg, var(--color-primary-600) 0%, var(--color-pri
 - ✅ All have hover states
 - ✅ Touch-friendly sizing on mobile
 
-**Recommendation:** Consolidate to 3-4 button variants maximum (primary, secondary, danger, text)
+**Recommendation:** Consolidate to 3-4 button variants maximum (primary,
+secondary, danger, text)
 
 **Score:** 7.0/10
 
@@ -613,9 +642,11 @@ background: linear-gradient(135deg, var(--color-primary-600) 0%, var(--color-pri
 
 ```css
 @media (pointer: coarse) {
-  .nav-link, .game-btn, .location-card {
-    min-height: 44px;
-  }
+    .nav-link,
+    .game-btn,
+    .location-card {
+        min-height: 44px;
+    }
 }
 ```
 
@@ -633,9 +664,9 @@ background: linear-gradient(135deg, var(--color-primary-600) 0%, var(--color-pri
 
 ```css
 @media (max-width: 768px) and (orientation: landscape) {
-  .location-grid {
-    grid-template-columns: repeat(4, 1fr);
-  }
+    .location-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
 }
 ```
 
@@ -652,13 +683,13 @@ background: linear-gradient(135deg, var(--color-primary-600) 0%, var(--color-pri
 
 ### 7.1 Must Fix (Critical)
 
-| Priority | Issue | Impact | WCAG Violation |
-|----------|-------|--------|----------------|
-| 🔴 P0 | `outline: none` on focus | Keyboard users can't see focus | 2.4.7 Focus Visible |
-| 🔴 P0 | Font size 10.24px too small | Readability issues | 1.4.4 Resize Text |
-| 🔴 P0 | Contrast ratio <3:1 on stat labels | Text unreadable for low vision | 1.4.3 Contrast (Minimum) |
-| 🔴 P0 | Interactive divs not keyboard accessible | Keyboard users can't play game | 2.1.1 Keyboard |
-| 🔴 P0 | Missing ARIA attributes on game UI | Screen reader users missing context | 4.1.2 Name, Role, Value |
+| Priority | Issue                                    | Impact                              | WCAG Violation           |
+| -------- | ---------------------------------------- | ----------------------------------- | ------------------------ |
+| 🔴 P0    | `outline: none` on focus                 | Keyboard users can't see focus      | 2.4.7 Focus Visible      |
+| 🔴 P0    | Font size 10.24px too small              | Readability issues                  | 1.4.4 Resize Text        |
+| 🔴 P0    | Contrast ratio <3:1 on stat labels       | Text unreadable for low vision      | 1.4.3 Contrast (Minimum) |
+| 🔴 P0    | Interactive divs not keyboard accessible | Keyboard users can't play game      | 2.1.1 Keyboard           |
+| 🔴 P0    | Missing ARIA attributes on game UI       | Screen reader users missing context | 4.1.2 Name, Role, Value  |
 
 **Estimated Fix Time:** 8-12 hours
 
@@ -666,13 +697,13 @@ background: linear-gradient(135deg, var(--color-primary-600) 0%, var(--color-pri
 
 ### 7.2 Should Fix (High Priority)
 
-| Priority | Issue | Impact | WCAG Violation |
-|----------|-------|--------|----------------|
-| 🟠 P1 | Delete buttons too small (<44px) | Hard to tap on mobile | 2.5.5 Target Size |
-| 🟠 P1 | Contrast 3.8:1 on bio/story text | Difficult to read | 1.4.3 Contrast |
-| 🟠 P1 | 89+ hardcoded colors | Inconsistent design, theming impossible | N/A |
-| 🟠 P1 | 47+ hardcoded spacing values | Breaks 8pt grid | N/A |
-| 🟠 P1 | Modal close button 40px | Just under touch target size | 2.5.5 Target Size |
+| Priority | Issue                            | Impact                                  | WCAG Violation    |
+| -------- | -------------------------------- | --------------------------------------- | ----------------- |
+| 🟠 P1    | Delete buttons too small (<44px) | Hard to tap on mobile                   | 2.5.5 Target Size |
+| 🟠 P1    | Contrast 3.8:1 on bio/story text | Difficult to read                       | 1.4.3 Contrast    |
+| 🟠 P1    | 89+ hardcoded colors             | Inconsistent design, theming impossible | N/A               |
+| 🟠 P1    | 47+ hardcoded spacing values     | Breaks 8pt grid                         | N/A               |
+| 🟠 P1    | Modal close button 40px          | Just under touch target size            | 2.5.5 Target Size |
 
 **Estimated Fix Time:** 12-16 hours
 
@@ -680,13 +711,13 @@ background: linear-gradient(135deg, var(--color-primary-600) 0%, var(--color-pri
 
 ### 7.3 Nice to Fix (Medium Priority)
 
-| Priority | Issue | Impact |
-|----------|-------|--------|
-| 🟡 P2 | 32 gradients throughout UI | Visual busy-ness |
-| 🟡 P2 | 9 button variants | Inconsistent experience |
-| 🟡 P2 | 38 hardcoded border-radius | Design inconsistency |
-| 🟡 P2 | Unused CSS tokens (3xl, medium weight) | Code bloat |
-| 🟡 P2 | Incomplete high contrast mode | Accessibility gap |
+| Priority | Issue                                  | Impact                  |
+| -------- | -------------------------------------- | ----------------------- |
+| 🟡 P2    | 32 gradients throughout UI             | Visual busy-ness        |
+| 🟡 P2    | 9 button variants                      | Inconsistent experience |
+| 🟡 P2    | 38 hardcoded border-radius             | Design inconsistency    |
+| 🟡 P2    | Unused CSS tokens (3xl, medium weight) | Code bloat              |
+| 🟡 P2    | Incomplete high contrast mode          | Accessibility gap       |
 
 **Estimated Fix Time:** 8-10 hours
 
@@ -706,9 +737,9 @@ background: linear-gradient(135deg, var(--color-primary-600) 0%, var(--color-pri
 .btn:focus,
 .input:focus,
 .editor:focus {
-  outline: 3px solid var(--color-primary-600);
-  outline-offset: 2px;
-  box-shadow: 0 0 0 4px rgba(243, 118, 47, 0.2);
+    outline: 3px solid var(--color-primary-600);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 4px rgba(243, 118, 47, 0.2);
 }
 ```
 
@@ -720,7 +751,7 @@ background: linear-gradient(135deg, var(--color-primary-600) 0%, var(--color-pri
 
 **Task 1.3: Add ARIA Attributes (3 hours)**
 
-- Progress bars: `role="progressbar"` + aria-value* attributes
+- Progress bars: `role="progressbar"` + aria-value\* attributes
 - Modals: `role="dialog"` + `aria-modal`
 - Interactive cards: `role="button"` or `<button>` elements
 - Hide decorative elements with `aria-hidden="true"`
@@ -773,14 +804,14 @@ background: linear-gradient(135deg, var(--color-primary-600) 0%, var(--color-pri
 
 ```css
 .delete-btn {
-  min-width: 44px;
-  min-height: 44px;
-  padding: var(--space-3);
+    min-width: 44px;
+    min-height: 44px;
+    padding: var(--space-3);
 }
 
 .modal-close {
-  width: 44px;
-  height: 44px;
+    width: 44px;
+    height: 44px;
 }
 ```
 
@@ -838,23 +869,24 @@ background: linear-gradient(135deg, var(--color-primary-600) 0%, var(--color-pri
 ### Recommended Audit Tools
 
 1. **Contrast Checkers:**
-   - WebAIM Contrast Checker: <https://webaim.org/resources/contrastchecker/>
-   - Colorable: <https://colorable.jxnblk.com/>
-   - Chrome DevTools: Built-in contrast ratio tool
+    - WebAIM Contrast Checker: <https://webaim.org/resources/contrastchecker/>
+    - Colorable: <https://colorable.jxnblk.com/>
+    - Chrome DevTools: Built-in contrast ratio tool
 
 2. **Accessibility Testing:**
-   - WAVE Browser Extension: <https://wave.webaim.org/extension/>
-   - axe DevTools: <https://www.deque.com/axe/devtools/>
-   - Lighthouse (Chrome DevTools): Built-in
+    - WAVE Browser Extension: <https://wave.webaim.org/extension/>
+    - axe DevTools: <https://www.deque.com/axe/devtools/>
+    - Lighthouse (Chrome DevTools): Built-in
 
 3. **Screen Readers:**
-   - NVDA (Windows - Free): <https://www.nvaccess.org/>
-   - JAWS (Windows - Trial): <https://www.freedomscientific.com/products/software/jaws/>
-   - VoiceOver (macOS/iOS - Built-in)
+    - NVDA (Windows - Free): <https://www.nvaccess.org/>
+    - JAWS (Windows - Trial):
+      <https://www.freedomscientific.com/products/software/jaws/>
+    - VoiceOver (macOS/iOS - Built-in)
 
 4. **CSS Analysis:**
-   - CSS Stats: <https://cssstats.com/>
-   - Project Wallace: <https://www.projectwallace.com/>
+    - CSS Stats: <https://cssstats.com/>
+    - Project Wallace: <https://www.projectwallace.com/>
 
 ---
 
@@ -862,24 +894,27 @@ background: linear-gradient(135deg, var(--color-primary-600) 0%, var(--color-pri
 
 ### Measurable Goals
 
-| Metric | Current | Target | Success Criteria |
-|--------|---------|--------|------------------|
-| **WCAG 2.1 Level** | ~A | AA | 100% AA compliance |
-| **Lighthouse Accessibility Score** | ~78 | 95+ | Automated audit |
-| **Contrast Failures** | 8+ | 0 | All ratios >4.5:1 |
-| **Keyboard-Accessible Elements** | ~40% | 100% | Manual testing |
-| **Screen Reader Compatibility** | Poor | Good | User testing |
-| **Hardcoded Colors** | 89 | <10 | Code review |
-| **Hardcoded Spacing** | 47 | <10 | Code review |
-| **Design Token Usage** | ~60% | 95%+ | Code review |
-| **Touch Target Pass Rate** | ~75% | 100% | All >44px |
-| **Mobile Usability Score** | Good | Excellent | User testing |
+| Metric                             | Current | Target    | Success Criteria   |
+| ---------------------------------- | ------- | --------- | ------------------ |
+| **WCAG 2.1 Level**                 | ~A      | AA        | 100% AA compliance |
+| **Lighthouse Accessibility Score** | ~78     | 95+       | Automated audit    |
+| **Contrast Failures**              | 8+      | 0         | All ratios >4.5:1  |
+| **Keyboard-Accessible Elements**   | ~40%    | 100%      | Manual testing     |
+| **Screen Reader Compatibility**    | Poor    | Good      | User testing       |
+| **Hardcoded Colors**               | 89      | <10       | Code review        |
+| **Hardcoded Spacing**              | 47      | <10       | Code review        |
+| **Design Token Usage**             | ~60%    | 95%+      | Code review        |
+| **Touch Target Pass Rate**         | ~75%    | 100%      | All >44px          |
+| **Mobile Usability Score**         | Good    | Excellent | User testing       |
 
 ---
 
 ## 11. Conclusion
 
-The Silas Anderson website has a **strong foundational design system** with well-structured CSS custom properties, excellent spacing scale, and good responsive design. However, it suffers from **critical accessibility violations** and **inconsistent application** of the design system.
+The Silas Anderson website has a **strong foundational design system** with
+well-structured CSS custom properties, excellent spacing scale, and good
+responsive design. However, it suffers from **critical accessibility
+violations** and **inconsistent application** of the design system.
 
 ### Strengths
 
@@ -888,7 +923,7 @@ The Silas Anderson website has a **strong foundational design system** with well
 ✅ Proper reduced motion support  
 ✅ Touch-friendly enhancements  
 ✅ Good responsive breakpoints  
-✅ Semantic color tokens defined  
+✅ Semantic color tokens defined
 
 ### Critical Weaknesses
 
@@ -897,11 +932,13 @@ The Silas Anderson website has a **strong foundational design system** with well
 ❌ 47+ hardcoded spacing values  
 ❌ Missing ARIA attributes throughout  
 ❌ Interactive divs not keyboard accessible  
-❌ Touch targets too small in several places  
+❌ Touch targets too small in several places
 
 ### Overall Assessment
 
-**The site is not production-ready for accessibility compliance** but has all the tools needed to become compliant with focused effort. Estimated time to full WCAG AA compliance: **32-48 hours** of development work across 3-4 weeks.
+**The site is not production-ready for accessibility compliance** but has all
+the tools needed to become compliant with focused effort. Estimated time to full
+WCAG AA compliance: **32-48 hours** of development work across 3-4 weeks.
 
 ### Priority Order
 
