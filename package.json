@@ -1,7 +1,12 @@
 {
   "name": "silas-anderson-website",
-  "engines": { "node": ">=24.13.0" },
-  "repository": { "type": "git", "url": "https://github.com/and3rn3t/silas.git" },
+  "engines": {
+    "node": ">=24.13.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/and3rn3t/silas.git"
+  },
   "license": "MIT",
   "version": "1.0.0",
   "description": "Personal website with embedded RPG game for Silas Anderson",
@@ -21,7 +26,7 @@
     "test:e2e:ci": "npm run serve & wait-on http://localhost:3000 --timeout 30000 && playwright test",
     "test:e2e:quick": "playwright test --project=chromium --workers=4",
     "serve": "npx http-server . -p 3000 -c-1",
-    "deploy": "npx wrangler pages deploy . --project-name silas-anderson",
+    "deploy": "cf deploy .",
     "lint": "eslint *.js",
     "lint:fix": "eslint *.js --fix",
     "format": "prettier --write .",
@@ -47,12 +52,12 @@
     "static-site"
   ],
   "author": "Silas Anderson",
-  "license": "MIT",
   "devDependencies": {
     "@lhci/cli": "^0.18.0",
     "@playwright/test": "^1.66.1",
     "@types/jest": "^29.5.12",
     "audit-ci": "^6.6.1",
+    "cf": "^1.4.0",
     "eslint": "^8.57.0",
     "http-server": "^14.1.1",
     "jest": "^29.7.0",

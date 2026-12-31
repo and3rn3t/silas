@@ -1,0 +1,9 @@
+# What a deploy publishes: nothing but the site's own files.
+# A new page, script or picture has to be named here, or it won't be on the live site.
+*
+!index.html
+!manifest.json
+!script.js
+!styles.css
+!sw.js
+!_headers

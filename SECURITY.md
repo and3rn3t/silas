@@ -37,9 +37,9 @@ The following are **NOT** considered security vulnerabilities:
 - **Social engineering** attacks against users
 - **Physical access** to user devices
 - **Browser vulnerabilities** not specific to our code
-- **Third-party service** vulnerabilities (Cloudflare Pages, etc.)
+- **Third-party service** vulnerabilities (Cloudflare, etc.)
 - **Denial of Service** attacks on client-side code
-- **Missing security headers** (handled by Cloudflare)
+- **Missing security headers** (set in `_headers`)
 
 ### 🕐 Response Timeline
 

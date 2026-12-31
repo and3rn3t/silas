@@ -106,7 +106,7 @@ npm run test:e2e:ui
 - **Lint Stage**: Code quality and formatting checks
 - **Security Stage**: Vulnerability scanning and dependency audits
 - **Performance Stage**: Lighthouse CI performance testing
-- **Deploy Stage**: Automatic deployment to Cloudflare Pages (main branch)
+- **Deploy Stage**: Automatic deployment to Cloudflare with `cf` (main branch)
 
 ### Quality Gates
 

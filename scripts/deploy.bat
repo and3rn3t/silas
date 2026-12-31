@@ -2,14 +2,13 @@
 REM Enhanced deploy script for Silas Anderson's website (Windows)
 
 echo.
-echo 🚀 Deploying Silas Anderson's website to Cloudflare Pages...
+echo 🚀 Deploying Silas Anderson's website to Cloudflare...
 echo.
 
-REM Check if wrangler is installed
-where wrangler >nul 2>&1
-if errorlevel 1 (
-    echo ❌ Wrangler CLI not found. Please install it first:
-    echo    npm install -g wrangler
+REM cf, Cloudflare's command line tool, comes with npm install
+if not exist node_modules\.bin\cf.cmd (
+    echo ❌ cf not found. Please install the project first:
+    echo    npm install
     pause
     exit /b 1
 )
@@ -33,9 +32,9 @@ if errorlevel 1 (
 echo ✅ Pre-deployment checks passed!
 echo.
 
-REM Deploy to Cloudflare Pages
-echo ☁️ Uploading to Cloudflare Pages...
-wrangler pages deploy . --project-name=silas-anderson
+REM Deploy to Cloudflare
+echo ☁️ Uploading to Cloudflare...
+call npx cf deploy .
 
 if errorlevel 1 (
     echo ❌ Deployment failed!
@@ -45,8 +44,7 @@ if errorlevel 1 (
 
 echo.
 echo ✅ Deployment complete!
-echo 🌐 Live at: https://silas-anderson.pages.dev
-echo 🏠 Custom domain: https://silasanderson.us ✅ ACTIVE
-echo 📊 View deployment logs in Cloudflare Pages dashboard
+echo 🌐 Live at: https://silasanderson.us
+echo 📊 View deployments in the Cloudflare dashboard, under the silas-site Worker
 echo.
 pause

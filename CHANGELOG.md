@@ -14,6 +14,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Security and performance auditing
 - Development configuration files
 
+### Changed
+
+- The site deploys with `cf`, Cloudflare's current command line tool, to a Cloudflare Worker instead of Cloudflare Pages
+- A deploy publishes only the site's own files, not the docs, tests and settings next to them
+
 ## [1.0.0] - 2025-11-10
 
 ### Added

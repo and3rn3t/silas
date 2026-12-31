@@ -4,13 +4,13 @@
 set -e  # Exit on error
 
 echo ""
-echo "🚀 Deploying Silas Anderson's website to Cloudflare Pages..."
+echo "🚀 Deploying Silas Anderson's website to Cloudflare..."
 echo ""
 
-# Check if wrangler is installed
-if ! command -v wrangler &> /dev/null; then
-    echo "❌ Wrangler CLI not found. Please install it first:"
-    echo "   npm install -g wrangler"
+# cf, Cloudflare's command line tool, comes with npm install
+if [ ! -x node_modules/.bin/cf ]; then
+    echo "❌ cf not found. Please install the project first:"
+    echo "   npm install"
     exit 1
 fi
 
@@ -25,13 +25,12 @@ echo "✅ Tests passed"
 echo "✅ Pre-deployment checks complete!"
 echo ""
 
-# Deploy to Cloudflare Pages
-echo "☁️ Uploading to Cloudflare Pages..."
-wrangler pages deploy . --project-name=silas-anderson
+# Deploy to Cloudflare
+echo "☁️ Uploading to Cloudflare..."
+npx cf deploy .
 
 echo ""
 echo "✅ Deployment complete!"
-echo "🌐 Live at: https://silas-anderson.pages.dev"
-echo "🏠 Custom domain: https://silasanderson.us ✅ ACTIVE"
-echo "📊 View deployment logs in Cloudflare Pages dashboard"
+echo "🌐 Live at: https://silasanderson.us"
+echo "📊 View deployments in the Cloudflare dashboard, under the silas-site Worker"
 echo ""
