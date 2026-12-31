@@ -71,20 +71,19 @@ All data is stored in your browser's LocalStorage:
 
 ## �🚀 Deployment
 
-This website is deployed on Cloudflare Pages with global CDN:
+This website is served by a Cloudflare Worker (a small program on Cloudflare) with a global CDN:
 
-- **Production URL**: <https://silas-anderson.pages.dev>
-- **Custom Domain**: <https://silasanderson.us> ✅ **LIVE**
+- **Production URL**: <https://silasanderson.us> ✅ **LIVE**
 - **Global Performance**: Fast loading worldwide
 - **Automatic HTTPS**: Secure connections everywhere
 - **Edge Caching**: Optimized for mobile networks
 
 ### Deploy Updates
 
-To deploy changes to the live site:
+A merge to `main` deploys once its checks pass. To deploy from your own computer:
 
 ```bash
-wrangler pages deploy . --project-name=silas-anderson
+npm run deploy
 ```
 
 ## 🎮 Have Fun

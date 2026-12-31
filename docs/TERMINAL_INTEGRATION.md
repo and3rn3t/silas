@@ -148,7 +148,7 @@ chmod +x .git/hooks/pre-commit
 
 - **Port 3000 in use**: Kill process or use different port
 - **Permission denied**: Run `chmod +x scripts/*.sh` on Unix
-- **Wrangler not found**: Install globally with `npm i -g wrangler`
+- **cf not found**: Run `npm install`, then `npx cf`
 - **Tests failing**: Check `npm run lint:fix` first
 
 ### Debug Commands

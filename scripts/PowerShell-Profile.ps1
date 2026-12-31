@@ -67,13 +67,12 @@ function Deploy-SilasProject {
         return
     }
 
-    Write-Host "☁️ Deploying to Cloudflare Pages..." -ForegroundColor Cyan
+    Write-Host "☁️ Deploying to Cloudflare..." -ForegroundColor Cyan
     npm run deploy
 
     if ($LASTEXITCODE -eq 0) {
         Write-Host "✅ Deployment successful!" -ForegroundColor Green
-        Write-Host "🌐 Live at: https://silas-anderson.pages.dev" -ForegroundColor Cyan
-        Write-Host "🏠 Custom domain: https://silasanderson.us" -ForegroundColor Cyan
+        Write-Host "🌐 Live at: https://silasanderson.us" -ForegroundColor Cyan
     }
 }
 

@@ -52,7 +52,7 @@
     "dailyQuests": "readonly",
     "achievements": "readonly"
   },
-  "ignorePatterns": ["node_modules/", "coverage/", "playwright-report/", "test-results/", ".wrangler/"],
+  "ignorePatterns": ["node_modules/", "coverage/", "playwright-report/", "test-results/", ".cloudflare/", ".wrangler/"],
   "overrides": [
     {
       "files": ["tests/**/*.js"],
