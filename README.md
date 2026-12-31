@@ -1,6 +1,7 @@
 # Silas Anderson - Personal Website 🐱🎮
 
-Welcome to Silas's personal website! This is a fun, interactive website for an 11-year-old who loves anime, cats, adventure games, and fighting games.
+Welcome to Silas's personal website! This is a fun, interactive website for an
+11-year-old who loves anime, cats, adventure games, and fighting games.
 
 ## 🚀 Quick Start
 
@@ -26,7 +27,8 @@ The Edit section is protected by a password:
 
 ## 📚 Documentation
 
-See [USER_GUIDE.md](USER_GUIDE.md) for complete instructions on how to use all features.
+See [USER_GUIDE.md](USER_GUIDE.md) for complete instructions on how to use all
+features.
 
 ## 💾 Data Storage
 
@@ -42,7 +44,8 @@ All data is stored in your browser's LocalStorage:
 - No frameworks or dependencies
 - Fully client-side application
 - **Progressive Web App (PWA)** - installable on mobile devices
-- **Advanced Mobile Optimization** - touch gestures, responsive design, offline support
+- **Advanced Mobile Optimization** - touch gestures, responsive design, offline
+  support
 - **Cross-Browser Compatibility** - works on all modern browsers and devices
 
 ## � Mobile Features
@@ -71,7 +74,8 @@ All data is stored in your browser's LocalStorage:
 
 ## �🚀 Deployment
 
-This website is served by a Cloudflare Worker (a small program on Cloudflare) with a global CDN:
+This website is served by a Cloudflare Worker (a small program on Cloudflare)
+with a global CDN:
 
 - **Production URL**: <https://silasanderson.us> ✅ **LIVE**
 - **Global Performance**: Fast loading worldwide
@@ -80,7 +84,8 @@ This website is served by a Cloudflare Worker (a small program on Cloudflare) wi
 
 ### Deploy Updates
 
-A merge to `main` deploys once its checks pass. To deploy from your own computer:
+A merge to `main` deploys once its checks pass. To deploy from your own
+computer:
 
 ```bash
 npm run deploy
@@ -88,7 +93,9 @@ npm run deploy
 
 ## 🎮 Have Fun
 
-This is YOUR website - make it your own! Add pictures, write stories, and enjoy the adventure game!
+This is YOUR website - make it your own! Add pictures, write stories, and enjoy
+the adventure game!
 
 ---
+
 Made with ❤️ for Silas Anderson

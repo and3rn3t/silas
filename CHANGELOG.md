@@ -1,9 +1,11 @@
 # Changelog
 
-All notable changes to Silas Anderson's personal website will be documented in this file.
+All notable changes to Silas Anderson's personal website will be documented in
+this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
-and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+and this project adheres to
+[Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
@@ -16,8 +18,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- The site deploys with `cf`, Cloudflare's current command line tool, to a Cloudflare Worker instead of Cloudflare Pages
-- A deploy publishes only the site's own files, not the docs, tests and settings next to them
+- The site deploys with `cf`, Cloudflare's current command line tool, to a
+  Cloudflare Worker instead of Cloudflare Pages
+- A deploy publishes only the site's own files, not the docs, tests and settings
+  next to them
 
 ## [1.0.0] - 2025-11-10
 
@@ -25,13 +29,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Personal website with bio, interests, gallery, and stories sections
 - Embedded RPG adventure game with:
-  - Character classes (Warrior, Archer, Mage, Rogue)
-  - Multiple locations to explore (Castle, Forest, Cave, Village, Mountain, Swamp, Desert, Ruins)
-  - Turn-based combat system with skills and equipment
-  - Quest system with various quest types
-  - Achievement system
-  - Shop and inventory management
-  - Character progression and leveling
+    - Character classes (Warrior, Archer, Mage, Rogue)
+    - Multiple locations to explore (Castle, Forest, Cave, Village, Mountain,
+      Swamp, Desert, Ruins)
+    - Turn-based combat system with skills and equipment
+    - Quest system with various quest types
+    - Achievement system
+    - Shop and inventory management
+    - Character progression and leveling
 - Password-protected edit mode for content management
 - LocalStorage-based data persistence
 - Responsive design for mobile and desktop

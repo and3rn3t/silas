@@ -1,450 +1,547 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
-    <meta name="description" content="Personal website and RPG adventure game for Silas Anderson - Explore anime interests, view gallery, read stories, and play an epic adventure game!">
-    <meta name="keywords" content="Silas Anderson, personal website, RPG game, adventure, anime, gaming, portfolio">
-    <meta name="author" content="Silas Anderson">
-    <meta name="robots" content="index, follow">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes"
+    />
+    <meta
+      name="description"
+      content="Personal website and RPG adventure game for Silas Anderson - Explore anime interests, view gallery, read stories, and play an epic adventure game!"
+    />
+    <meta
+      name="keywords"
+      content="Silas Anderson, personal website, RPG game, adventure, anime, gaming, portfolio"
+    />
+    <meta name="author" content="Silas Anderson" />
+    <meta name="robots" content="index, follow" />
 
     <!-- Mobile Optimizations -->
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="default">
-    <meta name="apple-mobile-web-app-title" content="Silas">
-    <meta name="format-detection" content="telephone=no">
-    <meta name="msapplication-tap-highlight" content="no">
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Silas" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="msapplication-tap-highlight" content="no" />
 
     <!-- Theme Colors -->
-    <meta name="theme-color" content="#ff6b35">
-    <meta name="msapplication-navbutton-color" content="#ff6b35">
-    <meta name="apple-mobile-web-app-status-bar-style" content="#ff6b35">
+    <meta name="theme-color" content="#ff6b35" />
+    <meta name="msapplication-navbutton-color" content="#ff6b35" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="#ff6b35" />
 
     <!-- PWA Manifest -->
-    <link rel="manifest" href="manifest.json">
+    <link rel="manifest" href="manifest.json" />
 
     <!-- Favicon and Icons -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHZpZXdCb3g9IjAgMCAzMiAzMiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48Y2lyY2xlIGN4PSIxNiIgY3k9IjE2IiByPSIxNiIgZmlsbD0iI2ZmNmIzNSIvPjx0ZXh0IHg9IjE2IiB5PSIyMCIgZm9udC1zaXplPSIxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0id2hpdGUiPvCfkLE8L3RleHQ+PC9zdmc+">
-    <link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTgwIiBoZWlnaHQ9IjE4MCIgdmlld0JveD0iMCAwIDE4MCAxODAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iOTAiIGN5PSI5MCIgcj0iOTAiIGZpbGw9IiNmZjZiMzUiLz48dGV4dCB4PSI5MCIgeT0iMTA1IiBmb250LXNpemU9IjcwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSJ3aGl0ZSI+8J+QsTE8L3RleHQ+PC9zdmc+">
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHZpZXdCb3g9IjAgMCAzMiAzMiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48Y2lyY2xlIGN4PSIxNiIgY3k9IjE2IiByPSIxNiIgZmlsbD0iI2ZmNmIzNSIvPjx0ZXh0IHg9IjE2IiB5PSIyMCIgZm9udC1zaXplPSIxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0id2hpdGUiPvCfkLE8L3RleHQ+PC9zdmc+"
+    />
+    <link
+      rel="apple-touch-icon"
+      href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTgwIiBoZWlnaHQ9IjE4MCIgdmlld0JveD0iMCAwIDE4MCAxODAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iOTAiIGN5PSI5MCIgcj0iOTAiIGZpbGw9IiNmZjZiMzUiLz48dGV4dCB4PSI5MCIgeT0iMTA1IiBmb250LXNpemU9IjcwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSJ3aGl0ZSI+8J+QsTE8L3RleHQ+PC9zdmc+"
+    />
 
     <!-- Open Graph Meta Tags -->
-    <meta property="og:title" content="Silas Anderson - Personal Website & RPG Adventure">
-    <meta property="og:description" content="Explore anime interests, view gallery, read stories, and play an epic adventure game!">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://silasanderson.us">
-    <meta property="og:site_name" content="Silas Anderson">
-    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Silas Anderson - Personal Website & RPG Adventure" />
+    <meta
+      property="og:description"
+      content="Explore anime interests, view gallery, read stories, and play an epic adventure game!"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://silasanderson.us" />
+    <meta property="og:site_name" content="Silas Anderson" />
+    <meta property="og:locale" content="en_US" />
 
     <!-- Twitter Card Meta Tags -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Silas Anderson - Personal Website & RPG Adventure">
-    <meta name="twitter:description" content="Explore anime interests, view gallery, read stories, and play an epic adventure game!">
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Silas Anderson - Personal Website & RPG Adventure" />
+    <meta
+      name="twitter:description"
+      content="Explore anime interests, view gallery, read stories, and play an epic adventure game!"
+    />
 
     <!-- Performance Hints -->
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="dns-prefetch" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
 
     <title>Silas Anderson - Personal Website</title>
-    <link rel="stylesheet" href="styles.css">
-</head>
-<body>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
     <div class="container">
-        <!-- Navigation -->
-        <nav class="navbar">
-            <h1 class="logo">🐱 Silas Anderson 🎮</h1>
-            <ul class="nav-links">
-                <li><a href="#home" class="nav-link active" data-section="home">Home</a></li>
-                <li><a href="#gallery" class="nav-link" data-section="gallery">Gallery</a></li>
-                <li><a href="#stories" class="nav-link" data-section="stories">Stories</a></li>
-                <li><a href="#game" class="nav-link" data-section="game">Adventure Game</a></li>
-                <li><a href="#codex" class="nav-link" data-section="codex">Lore Codex</a></li>
-                <li><a href="#admin" class="nav-link" data-section="admin" id="admin-nav-link">✏️ Edit</a></li>
-            </ul>
-        </nav>
+      <!-- Navigation -->
+      <nav class="navbar">
+        <h1 class="logo">🐱 Silas Anderson 🎮</h1>
+        <ul class="nav-links">
+          <li><a href="#home" class="nav-link active" data-section="home">Home</a></li>
+          <li><a href="#gallery" class="nav-link" data-section="gallery">Gallery</a></li>
+          <li><a href="#stories" class="nav-link" data-section="stories">Stories</a></li>
+          <li><a href="#game" class="nav-link" data-section="game">Adventure Game</a></li>
+          <li><a href="#codex" class="nav-link" data-section="codex">Lore Codex</a></li>
+          <li>
+            <a href="#admin" class="nav-link" data-section="admin" id="admin-nav-link">✏️ Edit</a>
+          </li>
+        </ul>
+      </nav>
 
-        <!-- Home Section -->
-        <section id="home" class="section active">
-            <div class="hero">
-                <h2>Welcome to My World!</h2>
-                <div class="bio-container">
-                    <h3>About Me</h3>
-                    <div id="bio-display" class="bio-display">
-                        <p>Hi! I'm Silas Anderson, and I love exploring new worlds through anime and games!</p>
-                    </div>
-                </div>
-                <div class="interests-container">
-                    <h3>My Interests</h3>
-                    <div id="interests-display" class="interests-display">
-                        <div class="interest-tag">🎌 Anime</div>
-                        <div class="interest-tag">🐱 Cats</div>
-                        <div class="interest-tag">🗺️ Adventure Games</div>
-                        <div class="interest-tag">👊 Fighting Games</div>
-                    </div>
-                </div>
+      <!-- Home Section -->
+      <section id="home" class="section active">
+        <div class="hero">
+          <h2>Welcome to My World!</h2>
+          <div class="bio-container">
+            <h3>About Me</h3>
+            <div id="bio-display" class="bio-display">
+              <p>
+                Hi! I'm Silas Anderson, and I love exploring new worlds through anime and games!
+              </p>
             </div>
-        </section>
-
-        <!-- Gallery Section -->
-        <section id="gallery" class="section">
-            <h2>My Gallery</h2>
-            <div id="gallery-grid" class="gallery-grid">
-                <!-- Gallery items will be loaded here -->
+          </div>
+          <div class="interests-container">
+            <h3>My Interests</h3>
+            <div id="interests-display" class="interests-display">
+              <div class="interest-tag">🎌 Anime</div>
+              <div class="interest-tag">🐱 Cats</div>
+              <div class="interest-tag">🗺️ Adventure Games</div>
+              <div class="interest-tag">👊 Fighting Games</div>
             </div>
-            <p class="empty-message" id="gallery-empty">No pictures yet. Use the Edit section to add some!</p>
-        </section>
+          </div>
+        </div>
+      </section>
 
-        <!-- Stories Section -->
-        <section id="stories" class="section">
-            <h2>My Stories</h2>
-            <div id="stories-list" class="stories-list">
-                <!-- Stories will be loaded here -->
-            </div>
-            <p class="empty-message" id="stories-empty">No stories yet. Use the Edit section to add some!</p>
-        </section>
+      <!-- Gallery Section -->
+      <section id="gallery" class="section">
+        <h2>My Gallery</h2>
+        <div id="gallery-grid" class="gallery-grid">
+          <!-- Gallery items will be loaded here -->
+        </div>
+        <p class="empty-message" id="gallery-empty">
+          No pictures yet. Use the Edit section to add some!
+        </p>
+      </section>
 
-        <!-- Adventure Game Section -->
-        <section id="game" class="section">
-            <h2>🗡️ Mini Adventure Quest 🛡️</h2>
-            <div class="game-container">
-                <div class="game-stats">
-                    <!-- Primary Stats with Visual Indicators -->
-                    <div class="stat-group primary-stats">
-                        <div class="stat-item hero-identity">
-                            <div class="stat-icon">👤</div>
-                            <div class="stat-content">
-                                <span class="stat-label">Hero</span>
-                                <span id="hero-name" class="stat-value">Brave Adventurer</span>
-                                <div class="stat-sublabel">
-                                    <span id="hero-class" class="hero-class">🗡️ Warrior</span>
-                                    <span class="level-badge">Lv. <span id="hero-level">1</span></span>
-                                </div>
-                            </div>
-                        </div>
+      <!-- Stories Section -->
+      <section id="stories" class="section">
+        <h2>My Stories</h2>
+        <div id="stories-list" class="stories-list">
+          <!-- Stories will be loaded here -->
+        </div>
+        <p class="empty-message" id="stories-empty">
+          No stories yet. Use the Edit section to add some!
+        </p>
+      </section>
 
-                        <div class="stat-item health-stat">
-                            <div class="stat-icon" aria-hidden="true">❤️</div>
-                            <div class="stat-content">
-                                <span class="stat-label">Health</span>
-                                <div class="stat-bar-container">
-                                    <div class="stat-bar health-bar" role="progressbar" aria-labelledby="hero-hp" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
-                                        <div id="health-bar-fill" class="stat-bar-fill" aria-hidden="true"></div>
-                                    </div>
-                                    <span class="stat-values">
-                                        <span id="hero-hp">100</span>/<span id="hero-max-hp">100</span>
-                                    </span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="stat-item xp-stat">
-                            <div class="stat-icon" aria-hidden="true">⭐</div>
-                            <div class="stat-content">
-                                <span class="stat-label">Experience</span>
-                                <div class="stat-bar-container">
-                                    <div class="stat-bar xp-bar" role="progressbar" aria-labelledby="hero-xp" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-                                        <div id="xp-bar-fill" class="stat-bar-fill" aria-hidden="true"></div>
-                                    </div>
-                                    <span class="stat-values">
-                                        <span id="hero-xp">0</span>/<span id="hero-xp-needed">100</span>
-                                    </span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="stat-item mana-stat">
-                            <div class="stat-icon" aria-hidden="true">🔮</div>
-                            <div class="stat-content">
-                                <span class="stat-label">Mana</span>
-                                <div class="stat-bar-container">
-                                    <div class="stat-bar mana-bar" role="progressbar" aria-labelledby="hero-mana" aria-valuemin="0" aria-valuemax="50" aria-valuenow="50">
-                                        <div id="mana-bar-fill" class="stat-bar-fill" aria-hidden="true"></div>
-                                    </div>
-                                    <span class="stat-values">
-                                        <span id="hero-mana">50</span>/<span id="hero-max-mana">50</span>
-                                    </span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Secondary Stats -->
-                    <div class="stat-group secondary-stats">
-                        <div class="stat-item compact">
-                            <span class="stat-icon">💰</span>
-                            <span class="stat-label">Gold:</span>
-                            <span id="hero-gold" class="stat-value">0</span>
-                        </div>
-                        <div class="stat-item compact">
-                            <span class="stat-icon">⚔️</span>
-                            <span class="stat-label">Attack:</span>
-                            <span id="hero-attack" class="stat-value">15</span>
-                        </div>
-                        <div class="stat-item compact">
-                            <span class="stat-icon">🛡️</span>
-                            <span class="stat-label">Defense:</span>
-                            <span id="hero-defense" class="stat-value">5</span>
-                        </div>
-                        <div class="stat-item compact equipment">
-                            <span class="stat-icon">🗡️</span>
-                            <span class="stat-label">Weapon:</span>
-                            <span id="hero-weapon" class="stat-value">Iron Sword</span>
-                        </div>
-                        <div class="stat-item compact equipment">
-                            <span class="stat-icon">👕</span>
-                            <span class="stat-label">Armor:</span>
-                            <span id="hero-armor" class="stat-value">Leather Armor</span>
-                        </div>
-                        <div class="stat-item compact">
-                            <span class="stat-icon">🌤️</span>
-                            <span class="stat-label">Weather:</span>
-                            <span id="current-weather" class="stat-value">☀️ Clear</span>
-                        </div>
-                        <div class="stat-item compact">
-                            <span class="stat-icon">🐾</span>
-                            <span class="stat-label">Pet:</span>
-                            <span id="active-pet" class="stat-value">None</span>
-                        </div>
-                    </div>
+      <!-- Adventure Game Section -->
+      <section id="game" class="section">
+        <h2>🗡️ Mini Adventure Quest 🛡️</h2>
+        <div class="game-container">
+          <div class="game-stats">
+            <!-- Primary Stats with Visual Indicators -->
+            <div class="stat-group primary-stats">
+              <div class="stat-item hero-identity">
+                <div class="stat-icon">👤</div>
+                <div class="stat-content">
+                  <span class="stat-label">Hero</span>
+                  <span id="hero-name" class="stat-value">Brave Adventurer</span>
+                  <div class="stat-sublabel">
+                    <span id="hero-class" class="hero-class">🗡️ Warrior</span>
+                    <span class="level-badge">Lv. <span id="hero-level">1</span></span>
+                  </div>
                 </div>
+              </div>
 
-                <!-- Battle UI (hidden by default) -->
-                <div id="battle-ui" class="battle-ui" role="region" aria-label="Battle interface" aria-live="polite">
-                    <h3>⚔️ BATTLE ⚔️</h3>
-                    <div class="enemy-stats">
-                        <div class="enemy-info">
-                            <div id="enemy-image" class="enemy-image">👹</div>
-                            <div class="enemy-details">
-                                <div class="enemy-name" id="enemy-name">Enemy</div>
-                                <div class="enemy-hp">
-                                    HP: <span id="enemy-hp">100</span>/<span id="enemy-max-hp">100</span>
-                                </div>
-                            </div>
-                        </div>
+              <div class="stat-item health-stat">
+                <div class="stat-icon" aria-hidden="true">❤️</div>
+                <div class="stat-content">
+                  <span class="stat-label">Health</span>
+                  <div class="stat-bar-container">
+                    <div
+                      class="stat-bar health-bar"
+                      role="progressbar"
+                      aria-labelledby="hero-hp"
+                      aria-valuemin="0"
+                      aria-valuemax="100"
+                      aria-valuenow="100"
+                    >
+                      <div id="health-bar-fill" class="stat-bar-fill" aria-hidden="true"></div>
                     </div>
+                    <span class="stat-values">
+                      <span id="hero-hp">100</span>/<span id="hero-max-hp">100</span>
+                    </span>
+                  </div>
                 </div>
+              </div>
 
-                <!-- Location Selector -->
-                <div class="location-selector" role="region" aria-label="Location selection">
-                    <h3>🗺️ Choose Your Location</h3>
-                    <div class="location-grid" id="location-grid">
-                        <!-- Locations will be populated dynamically -->
+              <div class="stat-item xp-stat">
+                <div class="stat-icon" aria-hidden="true">⭐</div>
+                <div class="stat-content">
+                  <span class="stat-label">Experience</span>
+                  <div class="stat-bar-container">
+                    <div
+                      class="stat-bar xp-bar"
+                      role="progressbar"
+                      aria-labelledby="hero-xp"
+                      aria-valuemin="0"
+                      aria-valuemax="100"
+                      aria-valuenow="0"
+                    >
+                      <div id="xp-bar-fill" class="stat-bar-fill" aria-hidden="true"></div>
                     </div>
+                    <span class="stat-values">
+                      <span id="hero-xp">0</span>/<span id="hero-xp-needed">100</span>
+                    </span>
+                  </div>
                 </div>
+              </div>
 
-                <!-- Active Quests Panel -->
-                <div class="quests-panel">
-                    <div class="quest-section">
-                        <h4>🎯 Active Quests</h4>
-                        <div id="active-quests" class="quest-list">
-                            <!-- Active quests will be populated here -->
-                        </div>
+              <div class="stat-item mana-stat">
+                <div class="stat-icon" aria-hidden="true">🔮</div>
+                <div class="stat-content">
+                  <span class="stat-label">Mana</span>
+                  <div class="stat-bar-container">
+                    <div
+                      class="stat-bar mana-bar"
+                      role="progressbar"
+                      aria-labelledby="hero-mana"
+                      aria-valuemin="0"
+                      aria-valuemax="50"
+                      aria-valuenow="50"
+                    >
+                      <div id="mana-bar-fill" class="stat-bar-fill" aria-hidden="true"></div>
                     </div>
-                    <div class="quest-section">
-                        <h4>📋 Available Quests</h4>
-                        <div id="available-quests" class="quest-list">
-                            <!-- Available quests will be populated here -->
-                        </div>
-                    </div>
+                    <span class="stat-values">
+                      <span id="hero-mana">50</span>/<span id="hero-max-mana">50</span>
+                    </span>
+                  </div>
                 </div>
-
-                <div class="game-display">
-                    <div id="game-message" class="game-message" role="status" aria-live="polite">
-                        Welcome, brave hero! Your adventure begins here. Choose your path wisely!
-                    </div>
-                    <div id="game-image" class="game-image" aria-hidden="true">🏰</div>
-                </div>
-
-                <div class="game-actions">
-                    <!-- Primary Actions -->
-                    <div class="action-group primary-actions">
-                        <button class="game-btn primary" id="explore-btn">
-                            <span class="btn-icon">🗺️</span>
-                            <span class="btn-text">Explore</span>
-                            <span class="btn-hint">Discover new areas</span>
-                        </button>
-                        <button class="game-btn primary" id="rest-btn">
-                            <span class="btn-icon">😴</span>
-                            <span class="btn-text">Rest</span>
-                            <span class="btn-hint">Restore health</span>
-                        </button>
-                        <button class="game-btn primary" id="shop-btn">
-                            <span class="btn-icon">🏪</span>
-                            <span class="btn-text">Shop</span>
-                            <span class="btn-hint">Buy & sell items</span>
-                        </button>
-                    </div>
-
-                    <!-- Management Actions -->
-                    <div class="action-group management-actions">
-                        <button class="game-btn secondary" id="inventory-btn">
-                            <span class="btn-icon">🎒</span>
-                            <span class="btn-text">Inventory</span>
-                        </button>
-                        <button class="game-btn secondary" id="stats-btn">
-                            <span class="btn-icon">📊</span>
-                            <span class="btn-text">Stats</span>
-                        </button>
-                        <button class="game-btn secondary" id="pets-btn">
-                            <span class="btn-icon">🐾</span>
-                            <span class="btn-text">Pets</span>
-                        </button>
-                        <button class="game-btn secondary" id="crafting-btn">
-                            <span class="btn-icon">🔨</span>
-                            <span class="btn-text">Crafting</span>
-                        </button>
-                        <button class="game-btn secondary" id="skills-btn-main">
-                            <span class="btn-icon">✨</span>
-                            <span class="btn-text">Skills</span>
-                        </button>
-                        <button class="game-btn secondary" id="quests-btn">
-                            <span class="btn-icon">🎯</span>
-                            <span class="btn-text">Quests</span>
-                        </button>
-                    </div>
-
-                    <!-- Character Actions -->
-                    <div class="action-group character-actions">
-                        <button class="game-btn tertiary" id="choose-class-btn">
-                            <span class="btn-icon">�</span>
-                            <span class="btn-text">Choose Class</span>
-                        </button>
-                        <button class="game-btn danger" id="reset-game-btn">
-                            <span class="btn-icon">🔄</span>
-                            <span class="btn-text">New Game</span>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Battle Actions (hidden by default) -->
-                <div class="battle-actions" id="battle-actions">
-                    <button class="game-btn battle danger" id="attack-btn">⚔️ Attack</button>
-                    <button class="game-btn battle danger" id="heavy-attack-btn">💥 Heavy Attack</button>
-                    <button class="game-btn battle danger" id="defend-btn">🛡️ Defend</button>
-                    <button class="game-btn battle danger" id="skills-btn">✨ Skills</button>
-                </div>
+              </div>
             </div>
 
-            <!-- Custom Modal Dialogs -->
-            <div id="game-modal" class="game-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h3 id="modal-title">Action</h3>
-                        <button class="modal-close" id="modal-close" aria-label="Close modal">×</button>
-                    </div>
-                    <div id="modal-body" class="modal-body">
-                        <!-- Modal content will be dynamically populated -->
-                    </div>
-                    <div class="modal-actions">
-                        <button class="btn-secondary" id="modal-cancel">Cancel</button>
-                        <button class="btn" id="modal-confirm">Confirm</button>
-                    </div>
+            <!-- Secondary Stats -->
+            <div class="stat-group secondary-stats">
+              <div class="stat-item compact">
+                <span class="stat-icon">💰</span>
+                <span class="stat-label">Gold:</span>
+                <span id="hero-gold" class="stat-value">0</span>
+              </div>
+              <div class="stat-item compact">
+                <span class="stat-icon">⚔️</span>
+                <span class="stat-label">Attack:</span>
+                <span id="hero-attack" class="stat-value">15</span>
+              </div>
+              <div class="stat-item compact">
+                <span class="stat-icon">🛡️</span>
+                <span class="stat-label">Defense:</span>
+                <span id="hero-defense" class="stat-value">5</span>
+              </div>
+              <div class="stat-item compact equipment">
+                <span class="stat-icon">🗡️</span>
+                <span class="stat-label">Weapon:</span>
+                <span id="hero-weapon" class="stat-value">Iron Sword</span>
+              </div>
+              <div class="stat-item compact equipment">
+                <span class="stat-icon">👕</span>
+                <span class="stat-label">Armor:</span>
+                <span id="hero-armor" class="stat-value">Leather Armor</span>
+              </div>
+              <div class="stat-item compact">
+                <span class="stat-icon">🌤️</span>
+                <span class="stat-label">Weather:</span>
+                <span id="current-weather" class="stat-value">☀️ Clear</span>
+              </div>
+              <div class="stat-item compact">
+                <span class="stat-icon">🐾</span>
+                <span class="stat-label">Pet:</span>
+                <span id="active-pet" class="stat-value">None</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Battle UI (hidden by default) -->
+          <div
+            id="battle-ui"
+            class="battle-ui"
+            role="region"
+            aria-label="Battle interface"
+            aria-live="polite"
+          >
+            <h3>⚔️ BATTLE ⚔️</h3>
+            <div class="enemy-stats">
+              <div class="enemy-info">
+                <div id="enemy-image" class="enemy-image">👹</div>
+                <div class="enemy-details">
+                  <div class="enemy-name" id="enemy-name">Enemy</div>
+                  <div class="enemy-hp">
+                    HP: <span id="enemy-hp">100</span>/<span id="enemy-max-hp">100</span>
+                  </div>
                 </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Location Selector -->
+          <div class="location-selector" role="region" aria-label="Location selection">
+            <h3>🗺️ Choose Your Location</h3>
+            <div class="location-grid" id="location-grid">
+              <!-- Locations will be populated dynamically -->
+            </div>
+          </div>
+
+          <!-- Active Quests Panel -->
+          <div class="quests-panel">
+            <div class="quest-section">
+              <h4>🎯 Active Quests</h4>
+              <div id="active-quests" class="quest-list">
+                <!-- Active quests will be populated here -->
+              </div>
+            </div>
+            <div class="quest-section">
+              <h4>📋 Available Quests</h4>
+              <div id="available-quests" class="quest-list">
+                <!-- Available quests will be populated here -->
+              </div>
+            </div>
+          </div>
+
+          <div class="game-display">
+            <div id="game-message" class="game-message" role="status" aria-live="polite">
+              Welcome, brave hero! Your adventure begins here. Choose your path wisely!
+            </div>
+            <div id="game-image" class="game-image" aria-hidden="true">🏰</div>
+          </div>
+
+          <div class="game-actions">
+            <!-- Primary Actions -->
+            <div class="action-group primary-actions">
+              <button class="game-btn primary" id="explore-btn">
+                <span class="btn-icon">🗺️</span>
+                <span class="btn-text">Explore</span>
+                <span class="btn-hint">Discover new areas</span>
+              </button>
+              <button class="game-btn primary" id="rest-btn">
+                <span class="btn-icon">😴</span>
+                <span class="btn-text">Rest</span>
+                <span class="btn-hint">Restore health</span>
+              </button>
+              <button class="game-btn primary" id="shop-btn">
+                <span class="btn-icon">🏪</span>
+                <span class="btn-text">Shop</span>
+                <span class="btn-hint">Buy & sell items</span>
+              </button>
             </div>
 
-            <!-- Loading Overlay -->
-            <div id="game-loading" class="game-loading">
-                <div class="loading-spinner"></div>
-                <div class="loading-text">Processing...</div>
-            </div>
-        </section>
-
-        <!-- Lore Codex Section -->
-        <section id="codex" class="section">
-            <h2>📚 Lore Codex</h2>
-            <p class="codex-description">Branching stories and battles fill this codex with lore, creatures, and memorable moments.</p>
-            <div class="codex-grid">
-                <div class="codex-panel">
-                    <h3>Story Lore</h3>
-                    <div id="codex-lore-list" class="codex-list"></div>
-                    <p id="codex-lore-empty" class="empty-message">Explore story paths to unlock lore entries.</p>
-                </div>
-                <div class="codex-panel">
-                    <h3>Bestiary</h3>
-                    <div id="codex-bestiary-list" class="codex-list bestiary"></div>
-                    <p id="codex-bestiary-empty" class="empty-message">Battle creatures to fill out your bestiary.</p>
-                </div>
-            </div>
-            <div class="codex-panel codex-log-panel">
-                <h3>Adventure Log</h3>
-                <div id="codex-log-list" class="codex-log"></div>
-                <p id="codex-log-empty" class="empty-message">Your adventure log is empty. Explore to record new entries.</p>
-            </div>
-        </section>
-
-        <!-- Login Section -->
-        <section id="login" class="section">
-            <h2>🔐 Login</h2>
-            <div class="login-container">
-                <p>This area is for Silas only. Please enter your password to continue.</p>
-                <div class="login-form">
-                    <input type="password" id="login-password" class="input" placeholder="Enter password" />
-                    <button class="btn" id="login-btn">Login</button>
-                    <p id="login-error" class="login-error"></p>
-                </div>
-                <div class="password-hint">
-                    <p><small>Hint: Your password is set to "silas123" by default. You can change it in the Edit section after logging in.</small></p>
-                </div>
-            </div>
-        </section>
-
-        <!-- Admin/Edit Section -->
-        <section id="admin" class="section">
-            <h2>✏️ Edit Your Content</h2>
-            <div class="admin-header">
-                <button class="btn danger" id="logout-btn">🚪 Logout</button>
+            <!-- Management Actions -->
+            <div class="action-group management-actions">
+              <button class="game-btn secondary" id="inventory-btn">
+                <span class="btn-icon">🎒</span>
+                <span class="btn-text">Inventory</span>
+              </button>
+              <button class="game-btn secondary" id="stats-btn">
+                <span class="btn-icon">📊</span>
+                <span class="btn-text">Stats</span>
+              </button>
+              <button class="game-btn secondary" id="pets-btn">
+                <span class="btn-icon">🐾</span>
+                <span class="btn-text">Pets</span>
+              </button>
+              <button class="game-btn secondary" id="crafting-btn">
+                <span class="btn-icon">🔨</span>
+                <span class="btn-text">Crafting</span>
+              </button>
+              <button class="game-btn secondary" id="skills-btn-main">
+                <span class="btn-icon">✨</span>
+                <span class="btn-text">Skills</span>
+              </button>
+              <button class="game-btn secondary" id="quests-btn">
+                <span class="btn-icon">🎯</span>
+                <span class="btn-text">Quests</span>
+              </button>
             </div>
 
-            <!-- Edit Bio -->
-            <div class="admin-panel">
-                <h3>Edit Bio</h3>
-                <textarea id="bio-editor" class="editor" rows="4" placeholder="Write about yourself..."></textarea>
-                <button class="btn" id="save-bio-btn">Save Bio</button>
+            <!-- Character Actions -->
+            <div class="action-group character-actions">
+              <button class="game-btn tertiary" id="choose-class-btn">
+                <span class="btn-icon">�</span>
+                <span class="btn-text">Choose Class</span>
+              </button>
+              <button class="game-btn danger" id="reset-game-btn">
+                <span class="btn-icon">🔄</span>
+                <span class="btn-text">New Game</span>
+              </button>
             </div>
+          </div>
 
-            <!-- Edit Interests -->
-            <div class="admin-panel">
-                <h3>Edit Interests</h3>
-                <div id="interests-editor" class="interests-editor">
-                    <!-- Interest tags will be loaded here -->
-                </div>
-                <div class="add-interest">
-                    <input type="text" id="new-interest" placeholder="Add new interest..." />
-                    <button class="btn" id="add-interest-btn">Add Interest</button>
-                </div>
-            </div>
+          <!-- Battle Actions (hidden by default) -->
+          <div class="battle-actions" id="battle-actions">
+            <button class="game-btn battle danger" id="attack-btn">⚔️ Attack</button>
+            <button class="game-btn battle danger" id="heavy-attack-btn">💥 Heavy Attack</button>
+            <button class="game-btn battle danger" id="defend-btn">🛡️ Defend</button>
+            <button class="game-btn battle danger" id="skills-btn">✨ Skills</button>
+          </div>
+        </div>
 
-            <!-- Add Picture -->
-            <div class="admin-panel">
-                <h3>Add Picture</h3>
-                <input type="text" id="picture-url" class="input" placeholder="Picture URL" />
-                <input type="text" id="picture-caption" class="input" placeholder="Caption" />
-                <button class="btn" id="add-picture-btn">Add Picture</button>
+        <!-- Custom Modal Dialogs -->
+        <div
+          id="game-modal"
+          class="game-modal"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="modal-title"
+          aria-hidden="true"
+        >
+          <div class="modal-content">
+            <div class="modal-header">
+              <h3 id="modal-title">Action</h3>
+              <button class="modal-close" id="modal-close" aria-label="Close modal">×</button>
             </div>
+            <div id="modal-body" class="modal-body">
+              <!-- Modal content will be dynamically populated -->
+            </div>
+            <div class="modal-actions">
+              <button class="btn-secondary" id="modal-cancel">Cancel</button>
+              <button class="btn" id="modal-confirm">Confirm</button>
+            </div>
+          </div>
+        </div>
 
-            <!-- Add Story -->
-            <div class="admin-panel">
-                <h3>Add Story</h3>
-                <input type="text" id="story-title" class="input" placeholder="Story Title" />
-                <textarea id="story-content" class="editor" rows="8" placeholder="Write your story..."></textarea>
-                <button class="btn" id="add-story-btn">Add Story</button>
-            </div>
+        <!-- Loading Overlay -->
+        <div id="game-loading" class="game-loading">
+          <div class="loading-spinner"></div>
+          <div class="loading-text">Processing...</div>
+        </div>
+      </section>
 
-            <!-- Change Password -->
-            <div class="admin-panel">
-                <h3>Change Password</h3>
-                <input type="password" id="current-password" class="input" placeholder="Current Password" />
-                <input type="password" id="new-password" class="input" placeholder="New Password" />
-                <input type="password" id="confirm-password" class="input" placeholder="Confirm New Password" />
-                <button class="btn" id="change-password-btn">Change Password</button>
-            </div>
-        </section>
+      <!-- Lore Codex Section -->
+      <section id="codex" class="section">
+        <h2>📚 Lore Codex</h2>
+        <p class="codex-description">
+          Branching stories and battles fill this codex with lore, creatures, and memorable moments.
+        </p>
+        <div class="codex-grid">
+          <div class="codex-panel">
+            <h3>Story Lore</h3>
+            <div id="codex-lore-list" class="codex-list"></div>
+            <p id="codex-lore-empty" class="empty-message">
+              Explore story paths to unlock lore entries.
+            </p>
+          </div>
+          <div class="codex-panel">
+            <h3>Bestiary</h3>
+            <div id="codex-bestiary-list" class="codex-list bestiary"></div>
+            <p id="codex-bestiary-empty" class="empty-message">
+              Battle creatures to fill out your bestiary.
+            </p>
+          </div>
+        </div>
+        <div class="codex-panel codex-log-panel">
+          <h3>Adventure Log</h3>
+          <div id="codex-log-list" class="codex-log"></div>
+          <p id="codex-log-empty" class="empty-message">
+            Your adventure log is empty. Explore to record new entries.
+          </p>
+        </div>
+      </section>
+
+      <!-- Login Section -->
+      <section id="login" class="section">
+        <h2>🔐 Login</h2>
+        <div class="login-container">
+          <p>This area is for Silas only. Please enter your password to continue.</p>
+          <div class="login-form">
+            <input type="password" id="login-password" class="input" placeholder="Enter password" />
+            <button class="btn" id="login-btn">Login</button>
+            <p id="login-error" class="login-error"></p>
+          </div>
+          <div class="password-hint">
+            <p>
+              <small
+                >Hint: Your password is set to "silas123" by default. You can change it in the Edit
+                section after logging in.</small
+              >
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Admin/Edit Section -->
+      <section id="admin" class="section">
+        <h2>✏️ Edit Your Content</h2>
+        <div class="admin-header">
+          <button class="btn danger" id="logout-btn">🚪 Logout</button>
+        </div>
+
+        <!-- Edit Bio -->
+        <div class="admin-panel">
+          <h3>Edit Bio</h3>
+          <textarea
+            id="bio-editor"
+            class="editor"
+            rows="4"
+            placeholder="Write about yourself..."
+          ></textarea>
+          <button class="btn" id="save-bio-btn">Save Bio</button>
+        </div>
+
+        <!-- Edit Interests -->
+        <div class="admin-panel">
+          <h3>Edit Interests</h3>
+          <div id="interests-editor" class="interests-editor">
+            <!-- Interest tags will be loaded here -->
+          </div>
+          <div class="add-interest">
+            <input type="text" id="new-interest" placeholder="Add new interest..." />
+            <button class="btn" id="add-interest-btn">Add Interest</button>
+          </div>
+        </div>
+
+        <!-- Add Picture -->
+        <div class="admin-panel">
+          <h3>Add Picture</h3>
+          <input type="text" id="picture-url" class="input" placeholder="Picture URL" />
+          <input type="text" id="picture-caption" class="input" placeholder="Caption" />
+          <button class="btn" id="add-picture-btn">Add Picture</button>
+        </div>
+
+        <!-- Add Story -->
+        <div class="admin-panel">
+          <h3>Add Story</h3>
+          <input type="text" id="story-title" class="input" placeholder="Story Title" />
+          <textarea
+            id="story-content"
+            class="editor"
+            rows="8"
+            placeholder="Write your story..."
+          ></textarea>
+          <button class="btn" id="add-story-btn">Add Story</button>
+        </div>
+
+        <!-- Change Password -->
+        <div class="admin-panel">
+          <h3>Change Password</h3>
+          <input
+            type="password"
+            id="current-password"
+            class="input"
+            placeholder="Current Password"
+          />
+          <input type="password" id="new-password" class="input" placeholder="New Password" />
+          <input
+            type="password"
+            id="confirm-password"
+            class="input"
+            placeholder="Confirm New Password"
+          />
+          <button class="btn" id="change-password-btn">Change Password</button>
+        </div>
+      </section>
     </div>
 
     <footer>
-        <p>© 2025 Silas Anderson | Made with ❤️ and ☕</p>
+      <p>© 2025 Silas Anderson | Made with ❤️ and ☕</p>
     </footer>
 
     <script src="script.js"></script>
-</body>
+  </body>
 </html>

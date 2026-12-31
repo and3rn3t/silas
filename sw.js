@@ -3,19 +3,14 @@
 // Provides offline functionality and caching
 
 const CACHE_NAME = 'silas-anderson-v2';
-const STATIC_CACHE_URLS = [
-    '/',
-    '/index.html',
-    '/script.js',
-    '/styles.css',
-    '/manifest.json'
-];
+const STATIC_CACHE_URLS = ['/', '/index.html', '/script.js', '/styles.css', '/manifest.json'];
 
 // Install Event - Cache static resources
 self.addEventListener('install', event => {
     console.log('Service Worker: Installing...');
     event.waitUntil(
-        caches.open(CACHE_NAME)
+        caches
+            .open(CACHE_NAME)
             .then(cache => {
                 console.log('Service Worker: Caching static files');
                 // 'reload': not what the browser still has from an earlier visit
@@ -32,19 +27,22 @@ self.addEventListener('install', event => {
 self.addEventListener('activate', event => {
     console.log('Service Worker: Activating...');
     event.waitUntil(
-        caches.keys().then(cacheNames => {
-            return Promise.all(
-                cacheNames.map(cacheName => {
-                    if (cacheName !== CACHE_NAME) {
-                        console.log('Service Worker: Deleting old cache:', cacheName);
-                        return caches.delete(cacheName);
-                    }
-                })
-            );
-        }).then(() => {
-            console.log('Service Worker: Activated successfully');
-            return self.clients.claim();
-        })
+        caches
+            .keys()
+            .then(cacheNames => {
+                return Promise.all(
+                    cacheNames.map(cacheName => {
+                        if (cacheName !== CACHE_NAME) {
+                            console.log('Service Worker: Deleting old cache:', cacheName);
+                            return caches.delete(cacheName);
+                        }
+                    })
+                );
+            })
+            .then(() => {
+                console.log('Service Worker: Activated successfully');
+                return self.clients.claim();
+            })
     );
 });
 
@@ -123,9 +121,7 @@ self.addEventListener('push', event => {
         ]
     };
 
-    event.waitUntil(
-        self.registration.showNotification('Silas Anderson', options)
-    );
+    event.waitUntil(self.registration.showNotification('Silas Anderson', options));
 });
 
 // Notification click handler
@@ -133,15 +129,11 @@ self.addEventListener('notificationclick', event => {
     event.notification.close();
 
     if (event.action === 'explore') {
-        event.waitUntil(
-            clients.openWindow('/#game')
-        );
+        event.waitUntil(clients.openWindow('/#game'));
     } else if (event.action === 'close') {
         // Just close the notification
     } else {
-        event.waitUntil(
-            clients.openWindow('/')
-        );
+        event.waitUntil(clients.openWindow('/'));
     }
 });
 
