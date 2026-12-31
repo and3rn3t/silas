@@ -11,9 +11,9 @@
     "sourceType": "module"
   },
   "rules": {
-    "indent": ["warn", 4],
+    "indent": "off",
     "linebreak-style": "off",
-    "quotes": ["warn", "single", { "allowTemplateLiterals": true }],
+    "quotes": "off",
     "semi": ["error", "always"],
     "no-unused-vars": ["warn"],
     "no-console": "off",
