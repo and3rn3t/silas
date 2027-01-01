@@ -26,7 +26,14 @@ function createGame(seedState) {
         saveGameState: state => {
             store.state = JSON.parse(JSON.stringify(state));
         },
-        updateQuestProgress: () => {}
+        updateQuestProgress: action => {
+            if (action === 'use_skill') {
+                const saved = JSON.parse(JSON.stringify(store.state));
+                saved.questStats = saved.questStats || {};
+                saved.questStats.daily_skills = (saved.questStats.daily_skills || 0) + 1;
+                store.state = saved;
+            }
+        }
     };
     const element = () => ({ textContent: '', style: {} });
     const sandbox = {
@@ -38,6 +45,7 @@ function createGame(seedState) {
         unlockBestiaryEntry: () => {},
         addCodexLog: () => {},
         updateGameDisplay: () => {},
+        updateLocationSelector: () => {},
         updateQuestDisplay: () => {},
         calculatePlayerDamage: () => 10,
         calculateEnemyDamage: () => 5,
@@ -54,7 +62,7 @@ function createGame(seedState) {
     };
     vm.createContext(sandbox);
     vm.runInContext(
-        ['startBattle', 'performPlayerAction', 'performEnemyAction'].map(extractFunction).join('\n'),
+        ['startBattle', 'performPlayerAction', 'performEnemyAction', 'loadGame'].map(extractFunction).join('\n'),
         sandbox
     );
     return { sandbox, store, timers, dataManager };
@@ -103,6 +111,34 @@ describe('battle turn state is saved', () => {
         }
         expect(store.state.hp).toBe(85);
         expect(store.state.inBattle).toBe(true);
+    });
+
+    test('a saved enemy turn is changed back to player when the game loads', () => {
+        const { sandbox, store } = createGame(state());
+        sandbox.startBattle(store.state, enemy());
+        sandbox.performPlayerAction('attack');
+        expect(store.state.battleTurn).toBe('enemy');
+
+        const reloaded = createGame(store.state);
+        reloaded.sandbox.loadGame();
+        expect(reloaded.store.state.battleTurn).toBe('player');
+        expect(reloaded.store.state.inBattle).toBe(true);
+        reloaded.sandbox.performPlayerAction('attack');
+        expect(reloaded.timers).toHaveLength(1);
+    });
+
+    test('skill quest progress survives the save and the enemy pause keeps newer saves', () => {
+        const { sandbox, store, timers } = createGame(state());
+        sandbox.useSkill = () => ({ success: true, damage: 10, manaCost: 1, message: 'Used a skill' });
+        sandbox.startBattle(store.state, enemy());
+        sandbox.performPlayerAction('skill', 'fireball');
+        expect(store.state.questStats.daily_skills).toBe(1);
+        expect(store.state.battleTurn).toBe('enemy');
+
+        store.state.gold = 42;
+        timers.shift()();
+        expect(store.state.gold).toBe(42);
+        expect(store.state.battleTurn).toBe('player');
     });
 
     test('a second click before the enemy moves is ignored', () => {
