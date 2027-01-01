@@ -4282,6 +4282,9 @@ function startBattle(state, enemy) {
         location: battleLocation
     });
 
+    // Battle works on a copy, so the shared encounter entry keeps its base stats between fights
+    enemy = { ...enemy };
+
     // Initialize battle state with weather-modified enemy
     enemy.currentHp = enemy.hp;
     enemy.maxHp = enemy.hp;
@@ -4372,8 +4375,9 @@ function performPlayerAction(actionType, skillKey = null) {
         return;
     }
 
-    // Enemy turn
+    // Enemy turn: save first so the health and turn survive the next getGameState() and fast clicks
     state.battleTurn = 'enemy';
+    dataManager.saveGameState(state);
     setTimeout(() => performEnemyAction(state, enemy, battleLog), 1500);
 }
 
@@ -4413,6 +4417,7 @@ function performEnemyAction(state, enemy, previousLog) {
 
     // Back to player turn
     state.battleTurn = 'player';
+    dataManager.saveGameState(state);
 
     document.getElementById('game-message').textContent = battleLog + '\n\n🎯 Your turn! Choose your action:';
     updateGameDisplay();
