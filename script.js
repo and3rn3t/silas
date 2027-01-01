@@ -3578,6 +3578,11 @@ function processSpecialEvent(state, eventData, baseMessage) {
 }
 
 function loadGame() {
+    const state = dataManager.getGameState();
+    if (state.inBattle && state.battleTurn === 'enemy') {
+        state.battleTurn = 'player';
+        dataManager.saveGameState(state);
+    }
     updateGameDisplay();
     updateLocationSelector();
     updateQuestDisplay();
@@ -4282,6 +4287,9 @@ function startBattle(state, enemy) {
         location: battleLocation
     });
 
+    // Battle works on a copy, so the shared encounter entry keeps its base stats between fights
+    enemy = { ...enemy };
+
     // Initialize battle state with weather-modified enemy
     enemy.currentHp = enemy.hp;
     enemy.maxHp = enemy.hp;
@@ -4319,6 +4327,7 @@ function performPlayerAction(actionType, skillKey = null) {
     let battleLog = '';
     let playerDamage = 0;
     let manaCost = 0;
+    let skillUsed = null;
 
     switch (actionType) {
         case 'attack':
@@ -4350,8 +4359,7 @@ function performPlayerAction(actionType, skillKey = null) {
             manaCost = result.manaCost || 0;
             battleLog = result.message;
 
-            // Track skill usage for quests
-            dataManager.updateQuestProgress('use_skill', { skill: skillKey });
+            skillUsed = skillKey;
             break;
         }
     }
@@ -4369,16 +4377,27 @@ function performPlayerAction(actionType, skillKey = null) {
     // Check if enemy is defeated
     if (enemy.currentHp <= 0) {
         endBattle(state, true, battleLog);
+        if (skillUsed !== null) {
+            dataManager.updateQuestProgress('use_skill', { skill: skillUsed });
+        }
         return;
     }
 
-    // Enemy turn
+    // Enemy turn: save first so the health and turn survive the next getGameState() and fast clicks
     state.battleTurn = 'enemy';
+    dataManager.saveGameState(state);
+    // Track skill usage after the save so the quest progress is not overwritten by this copy
+    if (skillUsed !== null) {
+        dataManager.updateQuestProgress('use_skill', { skill: skillUsed });
+    }
     setTimeout(() => performEnemyAction(state, enemy, battleLog), 1500);
 }
 
 function performEnemyAction(state, enemy, previousLog) {
-    if (!state.inBattle || state.battleTurn !== 'enemy') return;
+    // Reload so changes saved during the enemy pause (for example quest progress) are kept
+    state = dataManager.getGameState();
+    enemy = state.currentEnemy;
+    if (!state.inBattle || !enemy || state.battleTurn !== 'enemy') return;
 
     let enemyDamage = calculateEnemyDamage(state, enemy);
     let battleLog = previousLog + '\n\n';
@@ -4413,6 +4432,7 @@ function performEnemyAction(state, enemy, previousLog) {
 
     // Back to player turn
     state.battleTurn = 'player';
+    dataManager.saveGameState(state);
 
     document.getElementById('game-message').textContent = battleLog + '\n\n🎯 Your turn! Choose your action:';
     updateGameDisplay();
